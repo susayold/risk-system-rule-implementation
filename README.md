@@ -1,75 +1,44 @@
-# Project 6 — Risk System Rule Implementation, UAT/SIT & Deployment Control
+# Risk System Rule Implementation
 
-## Portfolio review path
+## [OPEN LIVE PROJECT](https://susayold.github.io/risk-system-rule-implementation/)
 
-- Start: `OPEN_THIS_FIRST.html`
-- Decision summary: `EXECUTIVE_SUMMARY.md`
-- Policy recommendation: `policy_recommendation_memo.md`
-- Validation: `VALIDATION_SUMMARY.md`
-- Limitations: `LIMITATIONS.md`
-- Artifact map: `ARTIFACT_INDEX.md`
+Interactive website with English and Vietnamese views. The live project is the recommended starting point.
 
-## One-Minute Summary
+This project translates probability-of-default and cutoff evidence into controlled credit policy rules, impact simulation, business requirements, UAT/SIT, release controls, rollback and post-implementation monitoring.
 
-This project converts the closed Project 3 credit risk scorecard output into a controlled decision-rule implementation pack. It demonstrates policy impact assessment, BRD writing, rule configuration, UAT/SIT coverage, release control, rollback planning and post-implementation monitoring.
+## Key Results
 
-It does **not** claim access to a real Loan Origination System. It is a recruiter-facing simulation of how Risk turns PD/cutoff analytics into governed implementation.
+- 1.292 million scored matured accounts assessed.
+- 14.64% approved bad rate under the controlled candidate policy.
+- 49.96% approved expected-loss reduction relative to the baseline policy.
+- 64.07% of historical bad accounts captured outside straight-through approval.
+- 88/88 implementation and validation checks passed.
 
-## Business Question
+## What The Project Demonstrates
 
-If Project 3 produces PD scores and cutoff options, how should Risk translate those outputs into system rules, quantify policy impact, test the rules and control release risk?
+- Baseline, candidate, sensitivity and segment-overlay policy scenarios.
+- Rule priority, exact cutoff boundaries and exception handling.
+- Approval, bad-rate, bad-capture, expected-loss and workload impacts.
+- Business requirements and end-to-end metric traceability.
+- UAT/SIT cases, evidence ownership and release readiness.
+- Rollback triggers, incident handling and post-release monitoring.
 
-## Policy Scenarios
+## Explore The Project
 
-| Scenario | Rule | Approval Rate | Approved Bad Rate | Approved EL |
-|---|---|---:|---:|---:|
-| Current policy | PD <= 25% approve | 79.79% | 17.64% | $1.02B |
-| Controlled pilot candidate | PD <= 20% approve | 49.47% | 14.64% | $511.3M |
-| Conservative sensitivity | PD <= 15% approve | 29.44% | 12.13% | $252.3M |
-| Segment overlay | 20% policy plus high DTI / low FICO manual review | 49.16% | 14.61% | $507.8M |
-| Decline threshold sensitivity | 20% approve, 30% manual-review upper band | 49.47% | 14.64% | $511.3M |
+- [Project overview](https://susayold.github.io/risk-system-rule-implementation/)
+- [Start with the packaged review page](OPEN_THIS_FIRST.html)
+- [Executive summary](EXECUTIVE_SUMMARY.md)
+- [Policy recommendation](policy_recommendation_memo.md)
+- [Validation summary](VALIDATION_SUMMARY.md)
+- [Limitations](LIMITATIONS.md)
+- [Artifact index](ARTIFACT_INDEX.md)
 
-## Why Decline Rate Is 0% in Most Scenarios
+## Analytical Boundary
 
-The main policy scenarios are evaluated on a historical accepted/booked-account population. This means the data represents loans that had already passed the original lender approval process. Rejected applicants are not included and do not have observed repayment outcomes.
+Policy impact is a historical accepted/booked-account backtest. It does not represent a real loan-origination-system implementation or a complete applicant-level approval simulation because rejected applicants do not have observed repayment outcomes.
 
-As a result, the observed PD range in this booked-account sample does not exceed the original 35% decline threshold. Therefore, Baseline, Scenario 1, Scenario 2 and Scenario 3 show 0% declined accounts under the original PD > 35% decline rule.
+## Contact
 
-This does not mean the decline rule is invalid. It means the backtest population is not a full applicant-level production population. In a live applicant flow, some applicants above the decline threshold would be declined directly, and some manual review cases would ultimately be declined after human review.
-
-Scenario 4 was added as a decline-threshold sensitivity using a 30% decline threshold to validate the actual decline routing path within the available booked-account population.
-
-## Recommendation
-
-No tightened scenario is recommended for immediate full rollout because all risk-reducing scenarios breach approval-drop and manual-review capacity appetite.
-
-Scenario 1 at 20% is the preferred **controlled pilot candidate** because it brings approved bad rate below the 16% appetite target and materially reduces expected loss. It still requires phased rollout, Operations capacity sign-off and close monitoring.
-
-Scenario 2 at 15% is conservative sensitivity only, not a recommended rollout path, because approval volume and manual-review workload impact are too severe.
-
-Scenario 4 is added to validate an actual decline path in historical data because the original 35% decline threshold creates no declined accounts in the accepted/booked backtest.
-
-## Rebuild Modes
-
-- Quick validation: run `python scripts/05_validate_outputs.py` using included Project 6 outputs and `inputs/reference_project3/`.
-- Full rebuild: run scripts `01` to `05`; this requires the local Project 0 Data Core because account-level source data is not fully duplicated in this project narrative.
-
-## Key Files
-
-- `business_requirement_document.md`
-- `policy_recommendation_memo.md`
-- `policy_scenario_impact_summary.csv`
-- `reports/manual_review_outcome_sensitivity.csv`
-- `excel/policy_change_impact_assessment.xlsx`
-- `credit_decision_rule_matrix.csv`
-- `uat_test_cases.csv`
-- `sit_test_cases.csv`
-- `rollback_plan.md`
-- `post_implementation_monitoring.md`
-- `validation/validation_report.md`
-
-## Limitation
-
-Policy impact is simulated on historical accepted/booked accounts. It is not a full applicant-level production approval simulation because rejected applicants do not have observed repayment outcomes.
-
-This project should be interpreted as a booked-account policy backtest and rule-governance simulation, not a full applicant-level production approval simulation.
+- Nguyen Pham Khoi Nguyen
+- Phone: 0865385817
+- Email: nguyen28052005@gmail.com
