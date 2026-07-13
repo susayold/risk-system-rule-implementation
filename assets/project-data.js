@@ -1,12 +1,12 @@
 window.PORTFOLIO_PROJECTS = {
   "6": {
     number: "06",
-    status: "Final v1.6 - recruiter ready",
+    status: "Completed | Rules and testing validated",
     statusClass: "complete",
     accent: "#a66b13",
     category: "Risk Systems & Change Governance",
     title: "Risk System Rule Implementation",
-    thesis: "A governance bridge from Project 3 PD and cutoff outputs into controlled credit policy rules, impact simulation, BRD requirements, UAT/SIT, release control, rollback and post-implementation monitoring.",
+    thesis: "A governance bridge from PD and cutoff outputs produced by the Credit Risk Decision Engine into controlled credit policy rules, impact simulation, BRD requirements, UAT/SIT, release control, rollback and post-implementation monitoring.",
     tags: ["Credit policy", "Decision rules", "BRD", "UAT/SIT", "Impact analysis", "Release control", "Rollback", "Monitoring"],
     metrics: [
       { value: "1.292M", label: "Scored matured accounts" },
@@ -21,7 +21,7 @@ window.PORTFOLIO_PROJECTS = {
       output: "Five scenario simulations, a controlled-pilot recommendation, BRD, rule matrix, assumption register, traceability, UAT/SIT evidence, release/rollback and post-release monitoring."
     },
     dataLayers: [
-      { meta: "Frozen source", title: "Project 3 scorecard output", text: "Account-level formula-first PD, score bands and cutoff evidence remain closed; Project 6 does not reopen model methodology." },
+      { meta: "Frozen source", title: "Credit Risk Decision Engine scorecard output", text: "Account-level formula-first PD, score bands and cutoff evidence remain closed; this rule-implementation project does not reopen model methodology." },
       { meta: "Policy input", title: "1,291,521 matured booked accounts", text: "PD, bad flag, EAD, LGD, risk grade, DTI, FICO, income, amount and purpose support impact simulation." },
       { meta: "Rules", title: "Decision and exception hierarchy", text: "Invalid scores enter an exception queue; missing scores route to manual review; overlays precede normal cutoff rules." },
       { meta: "Governance", title: "Testing and release evidence", text: "BRD, traceability, UAT/SIT, evidence ownership, checklist, rollback, incident and RCA artifacts define implementation control." }
@@ -40,7 +40,7 @@ window.PORTFOLIO_PROJECTS = {
       { title: "Quantify portfolio and workload impact", text: "Measure approval, bad rate, capture, EAD, EL, review volume, hours and customer-experience proxies.", evidence: "Scenario and segment impact reports" },
       { title: "Choose a controlled candidate", text: "Compare risk appetite, expected-loss benefit, approval drop and operational capacity rather than selecting the tightest cutoff automatically.", evidence: "20% controlled-pilot recommendation" },
       { title: "Translate into implementation evidence", text: "Write BRD requirements, traceability, UAT/SIT, test evidence, release owners, rollback triggers and incident/RCA procedures.", evidence: "21 UAT and 9 SIT cases" },
-      { title: "Validate and package", text: "Reconcile to Project 3 cutoffs, verify decision totals, exceptions, boundaries, paths and artifact completeness.", evidence: "88/88 validation checks" }
+      { title: "Validate and package", text: "Reconcile to cutoff evidence from the Credit Risk Decision Engine, then verify decision totals, exceptions, boundaries, paths and artifact completeness.", evidence: "88/88 validation checks" }
     ],
     resultTables: [
       {
@@ -93,10 +93,10 @@ window.PORTFOLIO_PROJECTS = {
     },
     charts: [],
     validation: {
-      headline: "Final v1.6 passed policy, boundary, reconciliation and testing controls.",
+      headline: "Policy, boundary, reconciliation and test controls passed with complete traceability.",
       cards: [
         { title: "Validation", text: "88 of 88 checks passed." },
-        { title: "Reconciliation", text: "25%, 20% and 15% scenario outputs reconcile to Project 3 cutoff evidence." },
+        { title: "Reconciliation", text: "The 25%, 20% and 15% scenario outputs reconcile to cutoff evidence from the Credit Risk Decision Engine." },
         { title: "UAT", text: "21 of 21 cases passed, including missing and scale-invalid PD paths." },
         { title: "SIT", text: "9 of 9 integration scenarios passed with traceable evidence ownership." }
       ]
@@ -114,8 +114,7 @@ window.PORTFOLIO_PROJECTS = {
       { title: "Change control", text: "I can design BRD traceability, UAT/SIT, ownership, rollback and post-release monitoring." }
     ],
     artifacts: [
-      { label: "Open complete FINAL package", type: "HTML", href: "OPEN_THIS_FIRST.html", detail: "Original reports, scripts, data, models and validation evidence" },
-      { label: "Project 6 README", type: "MD", href: "evidence/project-6/README.md", detail: "Scenario results and implementation position" },
+      { label: "Risk System Rule Implementation README", type: "MD", href: "evidence/project-6/README.md", detail: "Scenario results and implementation position" },
       { label: "Business requirement document", type: "MD", href: "evidence/project-6/business_requirement_document.md", detail: "Rules, boundaries and acceptance criteria" },
       { label: "Policy recommendation memo", type: "MD", href: "evidence/project-6/policy_recommendation_memo.md", detail: "Controlled-pilot recommendation" },
       { label: "Validation report", type: "MD", href: "evidence/project-6/validation_report.md", detail: "88/88 final result" },
