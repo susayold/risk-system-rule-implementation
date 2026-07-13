@@ -1,0 +1,13 @@
+check_id,phase,check_item,status,owner,sample_evidence,evidence_owner
+REL001,Pre-release,BRD reviewed by Risk and Business,Open,Risk Owner,business_requirement_document.md,Risk Team
+REL002,Pre-release,Policy impact assessment reviewed,Open,Credit Risk,excel/policy_change_impact_assessment.xlsx,Credit Risk Team
+REL003,Pre-release,UAT passed or waiver documented,Open,QA Lead,uat_test_cases.csv shows 21/21 PASS,QA Team
+REL004,Pre-release,SIT passed or waiver documented,Open,IT Lead,sit_test_cases.csv shows 9/9 PASS including negative paths,IT Team
+REL005,Pre-release,Rollback plan reviewed,Open,Risk + IT,rollback_plan.md,Risk/IT
+REL006,Post-release,T+1 approval rate monitoring ready,Open,Portfolio Risk,post_implementation_monitoring.md,Portfolio Risk
+REL007,Pre-release,Operations capacity assessed,Open,Operations,reports/operations_workload_impact.csv,Operations
+REL008,Pre-release,Manual review outcome sensitivity reviewed,Open,Operations + Risk,reports/manual_review_outcome_sensitivity.csv,Operations/Risk
+REL009,Pre-release,Rule matrix reviewed and signed off,Open,Risk + IT,credit_decision_rule_matrix.csv,Risk/IT
+REL010,Pre-release,Exception handling reviewed,Open,IT Lead,SIT008 and SIT009 in sit_test_cases.csv,IT Team
+REL011,Post-release,T+3 exception queue review ready,Open,Operations,post_implementation_monitoring.md,Operations
+REL012,Post-release,Month 1 Risk Committee review scheduled,Open,Risk Committee,management_summary.md,Risk Committee

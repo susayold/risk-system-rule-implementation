@@ -1,0 +1,89 @@
+check_name,status,detail
+required_file::README.md,PASS,README.md
+required_file::DATA_ACCESS.md,PASS,DATA_ACCESS.md
+required_file::business_requirement_document.md,PASS,business_requirement_document.md
+required_file::management_summary.md,PASS,management_summary.md
+required_file::policy_recommendation_memo.md,PASS,policy_recommendation_memo.md
+required_file::recruiter_summary.md,PASS,recruiter_summary.md
+required_file::limitation_note.md,PASS,limitation_note.md
+required_file::assumption_register.csv,PASS,assumption_register.csv
+required_file::reports/input_contract.csv,PASS,reports/input_contract.csv
+required_file::reports/policy_scenario_impact_summary.csv,PASS,reports/policy_scenario_impact_summary.csv
+required_file::excel/policy_change_impact_assessment.xlsx,PASS,excel/policy_change_impact_assessment.xlsx
+required_file::reports/segment_policy_impact_report.md,PASS,reports/segment_policy_impact_report.md
+required_file::reports/operations_workload_impact.csv,PASS,reports/operations_workload_impact.csv
+required_file::reports/manual_review_outcome_sensitivity.csv,PASS,reports/manual_review_outcome_sensitivity.csv
+required_file::reports/customer_experience_tradeoff_note.md,PASS,reports/customer_experience_tradeoff_note.md
+required_file::reports/override_policy_demo_cases.csv,PASS,reports/override_policy_demo_cases.csv
+required_file::reports/traceability_matrix.csv,PASS,reports/traceability_matrix.csv
+required_file::inputs/reference_project3/08_cutoff_strategy.csv,PASS,inputs/reference_project3/08_cutoff_strategy.csv
+required_file::inputs/reference_project3/09_expected_loss_by_risk_grade.csv,PASS,inputs/reference_project3/09_expected_loss_by_risk_grade.csv
+required_file::inputs/reference_project3/27_override_policy_simulation.csv,PASS,inputs/reference_project3/27_override_policy_simulation.csv
+required_file::credit_decision_rule_matrix.csv,PASS,credit_decision_rule_matrix.csv
+required_file::uat_test_cases.csv,PASS,uat_test_cases.csv
+required_file::sit_test_cases.csv,PASS,sit_test_cases.csv
+required_file::test_evidence_log.csv,PASS,test_evidence_log.csv
+required_file::release_checklist.csv,PASS,release_checklist.csv
+required_file::rollback_plan.md,PASS,rollback_plan.md
+required_file::post_implementation_monitoring.md,PASS,post_implementation_monitoring.md
+required_file::incident_management_playbook.md,PASS,incident_management_playbook.md
+required_file::rca_template.md,PASS,rca_template.md
+required_file::change_log.csv,PASS,change_log.csv
+required_file::audit_evidence_checklist.csv,PASS,audit_evidence_checklist.csv
+required_file::scripts/01_load_project3_outputs.py,PASS,scripts/01_load_project3_outputs.py
+required_file::scripts/02_simulate_policy_scenarios.py,PASS,scripts/02_simulate_policy_scenarios.py
+required_file::scripts/03_generate_rule_matrix.py,PASS,scripts/03_generate_rule_matrix.py
+required_file::scripts/04_generate_uat_sit_cases.py,PASS,scripts/04_generate_uat_sit_cases.py
+required_file::scripts/05_validate_outputs.py,PASS,scripts/05_validate_outputs.py
+source_exists::08_cutoff_strategy.csv,PASS,inputs/reference_project3/08_cutoff_strategy.csv
+source_exists::09_expected_loss_by_risk_grade.csv,PASS,inputs/reference_project3/09_expected_loss_by_risk_grade.csv
+source_exists::27_override_policy_simulation.csv,PASS,inputs/reference_project3/27_override_policy_simulation.csv
+input_contract_required_columns,PASS,All required columns present
+policy_input_row_count,PASS,"Rows=1,347,681"
+matured_population_row_count,PASS,"Rows=1,291,521"
+pd_range_between_0_and_1,PASS,min=0.085232; max=0.331707
+bad_flag_binary,PASS,"values=[np.int64(0), np.int64(1)]"
+ead_non_negative,PASS,min=500.00
+scenario_count,PASS,Rows=5
+scenario_summary_has::population_note,PASS,"columns=['total_scored_accounts', 'approved_accounts', 'manual_review_accounts', 'declined_accounts', 'exception_queue_accounts', 'approval_rate', 'manual_review_rate', 'decline_rate', 'exception_rate', 'approved_bad_rate', 'manual_review_bad_rate', 'decline_bad_rate', 'bad_capture_non_approved', 'approved_ead', 'approved_expected_loss', 'approved_el_rate', 'estimated_ops_hours', 'scenario_id', 'scenario_name', 'approve_cutoff', 'manual_upper_cutoff', 'segment_overlay_enabled', 'is_baseline', 'approval_rate_change_pp_vs_current', 'manual_review_rate_change_pp_vs_current', 'approved_bad_rate_change_pp_vs_current', 'bad_capture_change_pp_vs_current', 'expected_loss_change_vs_current', 'expected_loss_reduction_pct_vs_current', 'manual_review_volume_increase_pct_vs_current', 'approved_bad_rate_appetite_status', 'expected_loss_reduction_status', 'approval_drop_status', 'manual_review_capacity_status', 'bad_capture_improvement_status', 'population_note', 'decline_path_note']"
+scenario_summary_has::decline_path_note,PASS,"columns=['total_scored_accounts', 'approved_accounts', 'manual_review_accounts', 'declined_accounts', 'exception_queue_accounts', 'approval_rate', 'manual_review_rate', 'decline_rate', 'exception_rate', 'approved_bad_rate', 'manual_review_bad_rate', 'decline_bad_rate', 'bad_capture_non_approved', 'approved_ead', 'approved_expected_loss', 'approved_el_rate', 'estimated_ops_hours', 'scenario_id', 'scenario_name', 'approve_cutoff', 'manual_upper_cutoff', 'segment_overlay_enabled', 'is_baseline', 'approval_rate_change_pp_vs_current', 'manual_review_rate_change_pp_vs_current', 'approved_bad_rate_change_pp_vs_current', 'bad_capture_change_pp_vs_current', 'expected_loss_change_vs_current', 'expected_loss_reduction_pct_vs_current', 'manual_review_volume_increase_pct_vs_current', 'approved_bad_rate_appetite_status', 'expected_loss_reduction_status', 'approval_drop_status', 'manual_review_capacity_status', 'bad_capture_improvement_status', 'population_note', 'decline_path_note']"
+scenario_decline_notes_populated,PASS,population_note and decline_path_note populated for all scenarios
+decision_rate_sum::baseline_current_25,PASS,sum=1.000000000000
+expected_loss_non_negative::baseline_current_25,PASS,approved_expected_loss=1021716693.26
+decision_rate_sum::scenario_1_recommended_20,PASS,sum=1.000000000000
+expected_loss_non_negative::scenario_1_recommended_20,PASS,approved_expected_loss=511289238.26
+decision_rate_sum::scenario_2_conservative_15,PASS,sum=1.000000000000
+expected_loss_non_negative::scenario_2_conservative_15,PASS,approved_expected_loss=252253323.37
+decision_rate_sum::scenario_3_overlay_20,PASS,sum=1.000000000000
+expected_loss_non_negative::scenario_3_overlay_20,PASS,approved_expected_loss=507801460.95
+decision_rate_sum::scenario_4_decline_threshold_30,PASS,sum=1.000000000000
+expected_loss_non_negative::scenario_4_decline_threshold_30,PASS,approved_expected_loss=511289238.26
+scenario_4_decline_rate_positive,PASS,decline_rate=0.101116
+manual_review_sensitivity_non_empty,PASS,Rows=15
+manual_review_sensitivity_rates,PASS,"rates=[0.2, 0.3, 0.4]"
+release_checklist_has_sample_evidence,PASS,"columns=['check_id', 'phase', 'check_item', 'status', 'owner', 'sample_evidence', 'evidence_owner']"
+assumption_register_has_justification,PASS,"columns=['assumption_id', 'assumption_name', 'assumption_value', 'used_in', 'justification', 'limitation']"
+change_log_version_history,PASS,Rows=6
+sit_case_count_at_least_9,PASS,Rows=9
+sit_negative_cases_exist,PASS,"sit_ids=['SIT001', 'SIT002', 'SIT003', 'SIT004', 'SIT005', 'SIT006', 'SIT007', 'SIT008', 'SIT009']"
+rca_sample_cases_exist,PASS,RCA samples 2 and 3 present
+override_demo_cases_non_empty,PASS,Rows=5
+p3_cutoff_reconcile::baseline_current_25::approval_rate,PASS,diff=0.0000000000; p6=0.7979010794; p3=0.7979010794
+p3_cutoff_reconcile::baseline_current_25::approved_bad_rate,PASS,diff=0.0000000000; p6=0.1763919861; p3=0.1763919861
+p3_cutoff_reconcile::baseline_current_25::bad_capture_non_approved,PASS,diff=0.0000000000; p6=0.3019550466; p3=0.3019550466
+p3_cutoff_reconcile::baseline_current_25::approved_ead,PASS,diff=0.0000000000; p6=15153172300.0000000000; p3=15153172300.0000000000
+p3_cutoff_reconcile::baseline_current_25::approved_expected_loss,PASS,diff=0.0000000000; p6=1021716693.2603467703; p3=1021716693.2603467703
+p3_cutoff_reconcile::scenario_1_recommended_20::approval_rate,PASS,diff=0.0000000000; p6=0.4947159202; p3=0.4947159202
+p3_cutoff_reconcile::scenario_1_recommended_20::approved_bad_rate,PASS,diff=0.0000000000; p6=0.1464246810; p3=0.1464246810
+p3_cutoff_reconcile::scenario_1_recommended_20::bad_capture_non_approved,PASS,diff=0.0000000000; p6=0.6407261053; p3=0.6407261053
+p3_cutoff_reconcile::scenario_1_recommended_20::approved_ead,PASS,diff=0.0000000000; p6=9778144450.0000000000; p3=9778144450.0000000000
+p3_cutoff_reconcile::scenario_1_recommended_20::approved_expected_loss,PASS,diff=0.0000001192; p6=511289238.2581324577; p3=511289238.2581325769
+p3_cutoff_reconcile::scenario_2_conservative_15::approval_rate,PASS,diff=0.0000000000; p6=0.2943637773; p3=0.2943637773
+p3_cutoff_reconcile::scenario_2_conservative_15::approved_bad_rate,PASS,diff=0.0000000000; p6=0.1212566778; p3=0.1212566778
+p3_cutoff_reconcile::scenario_2_conservative_15::bad_capture_non_approved,PASS,diff=0.0000000000; p6=0.8229705495; p3=0.8229705495
+p3_cutoff_reconcile::scenario_2_conservative_15::approved_ead,PASS,diff=0.0000000000; p6=6089287675.0000000000; p3=6089287675.0000000000
+p3_cutoff_reconcile::scenario_2_conservative_15::approved_expected_loss,PASS,diff=0.0000000894; p6=252253323.3672389984; p3=252253323.3672390878
+uat_all_pass,PASS,PASS=21/21
+sit_all_pass,PASS,PASS=9/9
+traceability_columns,PASS,"columns=['metric_name', 'source_file', 'source_columns', 'script_name', 'output_file', 'reconciliation_check', 'review_status']"
+traceability_row_count,PASS,Rows=19

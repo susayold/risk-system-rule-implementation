@@ -1,0 +1,13 @@
+field,mvp_requirement_status,definition,source_or_fallback,availability_status
+loan_id,Required,Unique loan/account identifier,Project 0 gold account base,Available
+predicted_pd,Required,Project 3 formula-first PD rebuilt at account level,WOE/IV decile mapping,Available
+bad_flag,Required,Observed matured good/bad target,Project 0 gold account base,Available
+ead,Required,Exposure at default proxy,ead_proxy,Available
+lgd,Required,LGD assumption,lgd_assumption,Available
+risk_grade,Required,PD band / risk grade,Project 3 scorecard mapping,Available
+dti,Required,Debt-to-income ratio,Project 0 gold account base,Available
+fico,Required,FICO score,Project 0 gold account base,Available
+annual_inc,Required,Annual income,Project 0 gold account base,Available
+loan_amount,Required,Original loan amount,Project 0 gold account base,Available
+term,Optional / not used in MVP impact,Loan term retained as a descriptive placeholder only,Not exposed reliably in current Project 3 account base,Not used in policy impact simulation
+purpose,Required,Loan purpose,Project 0 gold account base,Available

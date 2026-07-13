@@ -1,0 +1,4 @@
+run_timestamp,evidence_type,script_used,input_file,output_file,case_count,pass_count,status,notes
+2026-07-09T22:10:03+00:00,UAT,04_generate_uat_sit_cases.py,credit_decision_rule_matrix.csv,uat_test_cases.csv,21,21,PASS,"Generated from rule engine including boundary, exception and overlay cases"
+2026-07-09T22:10:03+00:00,SIT,04_generate_uat_sit_cases.py,Project 6 process design,sit_test_cases.csv,9,9,PASS,SIT cases passed including NULL PD and PD scale mismatch failure paths
+2026-07-09T22:10:03+00:00,Release checklist,04_generate_uat_sit_cases.py,release control requirements,release_checklist.csv,12,0,OPEN,Checklist ready for sign-off

@@ -1,0 +1,22 @@
+test_id,scenario,scenario_id,input_pd,input_dti,input_fico,segment_overlay_flag,expected_decision,actual_decision,decision_reason,status
+UAT001,Missing PD routes to manual review,baseline_current_25,,20,700,False,Manual Review,Manual Review,Data exception - missing PD score,PASS
+UAT002,Invalid negative PD routes to exception queue,baseline_current_25,-0.01,20,700,False,Exception Queue,Exception Queue,Invalid score outside 0-1 range,PASS
+UAT003,Invalid PD above 100% routes to exception queue,baseline_current_25,1.01,20,700,False,Exception Queue,Exception Queue,Invalid score outside 0-1 range,PASS
+UAT004,Current policy exact 25% boundary approves,baseline_current_25,0.25,20,700,False,Approve,Approve,PD <= 25%,PASS
+UAT005,Current policy just above 25% routes manual,baseline_current_25,0.2501,20,700,False,Manual Review,Manual Review,25% < PD <= 35%,PASS
+UAT006,Current policy exact 35% boundary manual,baseline_current_25,0.35,20,700,False,Manual Review,Manual Review,25% < PD <= 35%,PASS
+UAT007,Current policy above 35% declines,baseline_current_25,0.3501,20,700,False,Decline,Decline,PD > 35%,PASS
+UAT008,Recommended exact 20% boundary approves,scenario_1_recommended_20,0.2,20,700,False,Approve,Approve,PD <= 20%,PASS
+UAT009,Recommended just above 20% routes manual,scenario_1_recommended_20,0.2001,20,700,False,Manual Review,Manual Review,20% < PD <= 35%,PASS
+UAT010,Recommended above 35% declines,scenario_1_recommended_20,0.36,20,700,False,Decline,Decline,PD > 35%,PASS
+UAT011,Conservative exact 15% boundary approves,scenario_2_conservative_15,0.15,20,700,False,Approve,Approve,PD <= 15%,PASS
+UAT012,Conservative just above 15% routes manual,scenario_2_conservative_15,0.1501,20,700,False,Manual Review,Manual Review,15% < PD <= 35%,PASS
+UAT013,Overlay clean borrower still approves,scenario_3_overlay_20,0.18,20,700,False,Approve,Approve,PD <= 20%,PASS
+UAT014,Overlay high DTI routes manual,scenario_3_overlay_20,0.18,40,700,True,Manual Review,Manual Review,Segment overlay - high DTI or low FICO,PASS
+UAT015,Overlay low FICO routes manual,scenario_3_overlay_20,0.18,20,640,True,Manual Review,Manual Review,Segment overlay - high DTI or low FICO,PASS
+UAT016,Overlay high DTI and low FICO routes manual,scenario_3_overlay_20,0.18,40,640,True,Manual Review,Manual Review,Segment overlay - high DTI or low FICO,PASS
+UAT017,Overlay does not override above approval cutoff,scenario_3_overlay_20,0.22,40,640,True,Manual Review,Manual Review,20% < PD <= 35%,PASS
+UAT018,Overlay decline still applies above 35%,scenario_3_overlay_20,0.36,40,640,True,Decline,Decline,PD > 35%,PASS
+UAT019,Decline sensitivity exact 30% boundary manual,scenario_4_decline_threshold_30,0.3,20,700,False,Manual Review,Manual Review,20% < PD <= 30%,PASS
+UAT020,Decline sensitivity just above 30% declines,scenario_4_decline_threshold_30,0.3001,20,700,False,Decline,Decline,PD > 30%,PASS
+UAT021,Decline sensitivity below 20% approves,scenario_4_decline_threshold_30,0.19,20,700,False,Approve,Approve,PD <= 20%,PASS

@@ -1,0 +1,21 @@
+rule_id,priority,rule_name,condition,decision_output,scenario_scope,mvp_status,business_rationale
+CR000,0,Invalid PD score,predicted_pd < 0 OR predicted_pd > 1,Exception Queue,All scenarios,Active,System/data defect; block normal decisioning
+CR001,0,Missing PD score,predicted_pd IS NULL,Manual Review,All scenarios,Active,Data exception routed to manual decisioning
+CR010,1,Hard policy override - low income/high risk,annual_inc < 20000 AND predicted_pd > 0.15,Manual Review,Future scenario,Documented only,Governance example; not applied to MVP impact reconciliation
+CR020,2,Fraud/operational hold,external_hold_flag = 1,Manual Review,Future scenario,Documented only,Reserved for future Fraud/OpRisk integration
+CR030,3,Segment overlay,scenario = overlay AND predicted_pd <= 0.20 AND (dti >= 35 OR fico < 660),Manual Review,Scenario 3,Active,Controls borderline approvals with high DTI or low FICO
+CR01A,4,Baseline Current Policy 25% approve band,predicted_pd <= 0.25,Approve,baseline_current_25,Active,Normal PD cutoff approval rule
+CR01M,4,Baseline Current Policy 25% manual review band,0.25 < predicted_pd <= 0.35,Manual Review,baseline_current_25,Active,Borderline risk routed to manual review
+CR01D,4,Baseline Current Policy 25% decline band,predicted_pd > 0.35,Decline,baseline_current_25,Active,High PD routed to decline
+CR02A,4,Scenario 1 Recommended Candidate 20% approve band,predicted_pd <= 0.20,Approve,scenario_1_recommended_20,Active,Normal PD cutoff approval rule
+CR02M,4,Scenario 1 Recommended Candidate 20% manual review band,0.20 < predicted_pd <= 0.35,Manual Review,scenario_1_recommended_20,Active,Borderline risk routed to manual review
+CR02D,4,Scenario 1 Recommended Candidate 20% decline band,predicted_pd > 0.35,Decline,scenario_1_recommended_20,Active,High PD routed to decline
+CR03A,4,Scenario 2 Conservative Sensitivity 15% approve band,predicted_pd <= 0.15,Approve,scenario_2_conservative_15,Active,Normal PD cutoff approval rule
+CR03M,4,Scenario 2 Conservative Sensitivity 15% manual review band,0.15 < predicted_pd <= 0.35,Manual Review,scenario_2_conservative_15,Active,Borderline risk routed to manual review
+CR03D,4,Scenario 2 Conservative Sensitivity 15% decline band,predicted_pd > 0.35,Decline,scenario_2_conservative_15,Active,High PD routed to decline
+CR04A,4,Scenario 3 20% + High DTI / Low FICO Overlay approve band,predicted_pd <= 0.20,Approve,scenario_3_overlay_20,Active,Normal PD cutoff approval rule
+CR04M,4,Scenario 3 20% + High DTI / Low FICO Overlay manual review band,0.20 < predicted_pd <= 0.35,Manual Review,scenario_3_overlay_20,Active,Borderline risk routed to manual review
+CR04D,4,Scenario 3 20% + High DTI / Low FICO Overlay decline band,predicted_pd > 0.35,Decline,scenario_3_overlay_20,Active,High PD routed to decline
+CR05A,4,Scenario 4 20% + 30% Decline Threshold Sensitivity approve band,predicted_pd <= 0.20,Approve,scenario_4_decline_threshold_30,Active,Normal PD cutoff approval rule
+CR05M,4,Scenario 4 20% + 30% Decline Threshold Sensitivity manual review band,0.20 < predicted_pd <= 0.30,Manual Review,scenario_4_decline_threshold_30,Active,Borderline risk routed to manual review
+CR05D,4,Scenario 4 20% + 30% Decline Threshold Sensitivity decline band,predicted_pd > 0.30,Decline,scenario_4_decline_threshold_30,Active,High PD routed to decline

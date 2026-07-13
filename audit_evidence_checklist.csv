@@ -1,0 +1,11 @@
+control_area,evidence_file,evidence_description,status
+BRD,business_requirement_document.md,Policy scope and expected impact documented,Complete
+Rule matrix,credit_decision_rule_matrix.csv,Priority and decision logic documented,Complete
+UAT,uat_test_cases.csv,Boundary and exception cases documented,Complete
+SIT,sit_test_cases.csv,Integration and negative failure-path cases documented,Complete
+Rollback,rollback_plan.md,Rollback triggers and steps documented,Complete
+Monitoring,post_implementation_monitoring.md,Day/week/month monitoring documented,Complete
+Manual review sensitivity,reports/manual_review_outcome_sensitivity.csv,Manual review outcome planning sensitivities documented,Complete
+Override demo,reports/override_policy_demo_cases.csv,Rule priority and override cases documented,Complete
+RCA,rca_template.md,Boundary and PD mapping RCA examples documented,Complete
+Validation,validation/validation_report.md,Automated validation evidence,Complete

@@ -1,0 +1,7 @@
+version,date,change_type,description,owner,status
+v0.1,2026-07-10,Draft,Initial Project 6 MVP planning draft based on Project 3 scorecard outputs,Risk Analytics,Complete
+v1.1,2026-07-10,Design,"Added input contract, risk appetite, metric definitions, rule priority and boundary logic",Risk Analytics,Complete
+v1.3,2026-07-10,Enhancement,Added Scenario 4 decline-threshold sensitivity and clarified no immediate full rollout recommendation,Risk Analytics,Complete
+v1.4,2026-07-10,Governance,"Improved traceability relative paths, UAT count, SIT wording and scenario overlay interpretation",Risk Analytics,Complete
+v1.5,2026-07-10,Packaging,Created portable ZIP package and corrected term field as optional not used in MVP impact,Risk Analytics,Complete
+v1.6,2026-07-10,Final polish,"Added decline-path notes, manual-review outcome sensitivity, RCA samples, release evidence and negative SIT cases",Risk Analytics,Complete

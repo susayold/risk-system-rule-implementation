@@ -1,0 +1,20 @@
+metric_name,source_file,source_columns,script_name,output_file,reconciliation_check,review_status
+Approval Rate,data/project6_policy_input.csv.gz,decision,scripts/02_simulate_policy_scenarios.py,reports/policy_scenario_impact_summary.csv,approval + manual + decline + exception = 100%,Generated
+Approval Rate Change,data/project6_policy_input.csv.gz,"decision, baseline decision",scripts/02_simulate_policy_scenarios.py,reports/policy_scenario_impact_summary.csv,scenario approval rate - current approval rate,Generated
+Approved Bad Rate,data/project6_policy_input.csv.gz,"bad_flag, decision",scripts/02_simulate_policy_scenarios.py,reports/policy_scenario_impact_summary.csv,compared by scenario,Generated
+Bad Capture,data/project6_policy_input.csv.gz,"bad_flag, decision",scripts/02_simulate_policy_scenarios.py,reports/policy_scenario_impact_summary.csv,non-approved bad / total bad,Generated
+Expected Loss,data/project6_policy_input.csv.gz,"predicted_pd, lgd, ead",scripts/02_simulate_policy_scenarios.py,excel/policy_change_impact_assessment.xlsx,EL >= 0,Generated
+Expected Loss Reduction %,data/project6_policy_input.csv.gz,"predicted_pd, lgd, ead, baseline expected loss",scripts/02_simulate_policy_scenarios.py,reports/policy_scenario_impact_summary.csv,baseline EL - scenario EL / baseline EL,Generated
+Manual Review Volume,data/project6_policy_input.csv.gz,decision,scripts/02_simulate_policy_scenarios.py,reports/operations_workload_impact.csv,ops hours formula applied,Generated
+Manual Review Rate Change,data/project6_policy_input.csv.gz,"decision, baseline decision",scripts/02_simulate_policy_scenarios.py,reports/operations_workload_impact.csv,scenario manual review rate - current manual review rate,Generated
+Segment Impact,data/project6_policy_input.csv.gz,"risk_grade, fico_band, dti, purpose",scripts/02_simulate_policy_scenarios.py,reports/segment_policy_impact_report.md,top moved segments reported,Generated
+Manual Review Outcome Sensitivity,data/project6_policy_input.csv.gz,"decision, manual_review_volume, total_accounts",scripts/02_simulate_policy_scenarios.py,reports/manual_review_outcome_sensitivity.csv,Shows effective approval/decline sensitivity after manual review queue,Generated
+Decline Path Explanation,reports/policy_scenario_impact_summary.csv,"population_note, decline_path_note",scripts/02_simulate_policy_scenarios.py,reports/policy_scenario_impact_summary.csv,Explains why original 35% decline threshold creates 0 decline in accepted/booked backtest,Generated
+Risk Appetite Status,assumption_register.csv + reports/policy_scenario_impact_summary.csv,"risk appetite thresholds, scenario metrics",scripts/02_simulate_policy_scenarios.py,reports/policy_scenario_impact_summary.csv,PASS/BREACH/WATCH populated,Generated
+UAT Result,credit_decision_rule_matrix.csv,rule boundaries and exception logic,scripts/04_generate_uat_sit_cases.py,uat_test_cases.csv,21 UAT cases generated from rule logic,Generated
+SIT Result,implementation process design,integration areas,scripts/04_generate_uat_sit_cases.py,sit_test_cases.csv,9 SIT cases documented including negative paths,Generated
+SIT Negative Cases,sit_test_cases.csv,"SIT008, SIT009",scripts/04_generate_uat_sit_cases.py,sit_test_cases.csv,Validates missing PD and PD scale mismatch failure paths,Generated
+Validation Result,all Project 6 outputs,"required files, scenario outputs, traceability, reconciliation",scripts/05_validate_outputs.py,validation/validation_report.md,validation pass/fail recorded,Generated
+Assumptions,Project 6 methodology,"LGD, DTI/FICO thresholds, manual review time, appetite",scripts/03_generate_rule_matrix.py,assumption_register.csv,all configurable assumptions documented,Generated
+RCA Sample Cases,rca_template.md,sample RCA sections,Manual documentation,rca_template.md,Documents boundary error and PD mapping failure RCA examples,Generated
+Override Demo Cases,Manual synthetic cases,"PD, income, hold flag, customer tier",Manual documentation,reports/override_policy_demo_cases.csv,Demonstrates rule priority and override handling outside portfolio-level scenario simulation,Generated

@@ -1,0 +1,15 @@
+assumption_id,assumption_name,assumption_value,used_in,justification,limitation
+A001,LGD,Loan-level LGD from Project 3,Expected loss calculation,Used as a portfolio proxy derived from available Project 3 data because bank-sourced recovery/default workout data is not available,Not a validated production LGD model
+A002,Manual review handling time,10 minutes per case,Operations workload estimate,Used as a simple planning assumption to translate queue volume into staffing workload,Actual handling time depends on case complexity
+A003,High DTI threshold,35%,Segment overlay,35% is used as a practical affordability risk threshold for demonstration and can be tuned by policy appetite,Not a regulatory cutoff
+A004,Low FICO threshold,660,Segment overlay,660 approximates a lower-credit-quality borrower band for demonstration,Actual lender thresholds may differ
+A005,Manual review upper PD band,35%,Decision rule matrix,Used to define the original manual review band before direct-decline routing,Original threshold creates no direct decline in accepted/booked backtest
+A005B,Decline threshold sensitivity,PD > 30%,Decline path sensitivity,Added to validate actual direct decline routing in the available booked-account population,Sensitivity only; not a recommended production threshold
+A006,Approved bad rate appetite,<= 16%,Recommendation criteria,Target used to illustrate policy governance and trade-off evaluation,Internal risk appetite would be set by Risk Committee
+A007,Expected loss reduction target,>= 10% if possible,Recommendation criteria,Creates a measurable financial-risk improvement target for scenario comparison,Illustrative appetite threshold
+A008,Approval drop limit,Not worse than -15pp,Business guardrail,Prevents a risk-only recommendation from damaging approval volume/customer experience excessively,Actual tolerance depends on commercial strategy
+A009,Manual review capacity limit,<= +50% vs current policy unless justified,Operations guardrail,Controls queue workload and staffing risk before release,Actual capacity depends on staffing and SLA
+A010,Manual review decline rate,20% / 30% / 40%,Manual review sensitivity,Used for sensitivity planning because manual review is not a final decision outcome in the backtest,Not observed live reviewer outcome
+A011,Customer experience proxy,"Approval drop, decline increase, manual review increase",Customer experience note,"Used because public data has no complaints, churn or manual review SLA outcomes",Proxy only
+A012,Accepted/booked population,Historical accepted/booked accounts only,Population limitation,Source data has observed repayment outcomes for booked accounts only,Not full applicant-level production simulation
+A013,Term field fallback,Loan term unavailable in Project 3 base,Input contract fallback,Term is retained only as an optional descriptive placeholder,Not used in Project 6 MVP impact rules

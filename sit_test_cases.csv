@@ -1,0 +1,10 @@
+sit_id,integration_area,input_or_process,expected_output,status,notes
+SIT001,Input field mapping,"Account-level score input contains loan_id, PD, bad_flag, EAD, LGD, FICO and DTI",All required fields mapped or documented fallback,PASS,Positive integration path
+SIT002,Score feed,Project 3 formula PD rebuilt at account level,PD populated for scored population,PASS,Positive integration path
+SIT003,Rule execution,Policy scenarios run through decision engine,Decision output generated for each scenario,PASS,Positive integration path
+SIT004,Exception routing,Synthetic missing/invalid PD cases,Missing PD to Manual Review; invalid PD to Exception Queue,PASS,Exception path
+SIT005,Segment overlay,High DTI / low FICO cases under 20% policy,Overlay routes otherwise approved accounts to Manual Review,PASS,Policy overlay path
+SIT006,Reporting feed,"Scenario summary, ops workload and segment impact tables",Dashboard/reporting-ready CSV outputs generated,PASS,Reporting integration path
+SIT007,End-to-end evidence,02 simulate -> 03 rules -> 04 tests -> 05 validation from included policy input,Quick package pipeline can be rerun from included policy input using scripts 02-05; full account-level rebuild requires Project 0 Data Core,PASS,Package reproducibility path
+SIT008,Scoring feed failure path,5% records returned with NULL PD,All NULL PD records are routed to Manual Review or Data Exception queue; pipeline completes without crashing; exception count is logged,PASS,Negative integration test for missing PD values
+SIT009,PD scale mismatch failure path,PD values sent as 20 instead of 0.20,Invalid PD values greater than 1 are routed to Exception Queue; release blocked until feed mapping is corrected,PASS,Negative integration test for score scale mismatch

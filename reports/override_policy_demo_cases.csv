@@ -1,0 +1,6 @@
+case_id,predicted_pd,annual_inc,external_hold_flag,customer_tier,dti,fico,expected_rule_triggered,expected_decision,reason
+OVR001,0.14,18000,0,Standard,28,700,Low income override,Manual Review,Low income requires affordability check even though PD is below 20%
+OVR002,0.1,55000,1,Standard,22,720,Fraud/operational hold,Manual Review,External hold overrides normal approve
+OVR003,,60000,0,Standard,30,690,Missing PD override,Manual Review,Missing score must route to manual review/data exception
+OVR004,1.2,60000,0,Standard,30,690,Invalid PD override,Exception Queue,Invalid PD scale must be blocked before rule execution
+OVR005,0.18,75000,0,VIP,25,710,Normal PD cutoff,Approve,No hard override triggered

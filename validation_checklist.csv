@@ -1,0 +1,9 @@
+validation_item,evidence_file,status
+Rule matrix exists,credit_decision_rule_matrix.csv,PASS
+UAT exact boundary cases exist,uat_test_cases.csv,PASS
+UAT exception cases exist,uat_test_cases.csv,PASS
+SIT integration cases exist,sit_test_cases.csv,PASS
+SIT negative cases exist,sit_test_cases.csv,PASS
+Release checklist exists,release_checklist.csv,PASS
+Release evidence columns exist,release_checklist.csv,PASS
+Manual review outcome sensitivity exists,reports/manual_review_outcome_sensitivity.csv,PASS

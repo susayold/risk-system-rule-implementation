@@ -1,0 +1,6 @@
+source_name,source_path,usage
+project3_credit_risk_account_base.csv.gz,<PROJECT_0_DATA_CORE>/data/gold/project3/project3_credit_risk_account_base.csv.gz,Primary account-level input
+project3_woe_iv_ready_table.csv,<PROJECT_0_DATA_CORE>/data/gold/project3/project3_woe_iv_ready_table.csv,WOE/IV mapping to rebuild Project 3 formula PD
+08_cutoff_strategy.csv,inputs/reference_project3/08_cutoff_strategy.csv,Reconciliation benchmark included for standalone validation
+09_expected_loss_by_risk_grade.csv,inputs/reference_project3/09_expected_loss_by_risk_grade.csv,Risk grade EL context included for standalone review
+27_override_policy_simulation.csv,inputs/reference_project3/27_override_policy_simulation.csv,Override policy context included for standalone review

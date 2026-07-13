@@ -1,0 +1,6 @@
+scenario_id,scenario_name,manual_review_accounts,manual_review_rate,manual_review_rate_change_pp_vs_current,manual_review_volume_increase_pct_vs_current,estimated_ops_hours,manual_review_capacity_status,incremental_ops_hours_vs_current
+baseline_current_25,Baseline Current Policy 25%,261015,0.20209892057504292,0.0,0.0,43502.5,PASS,0.0
+scenario_1_recommended_20,Scenario 1 Recommended Candidate 20%,652585,0.5052840797788034,0.3031851592037605,1.500181981878436,108764.16666666667,BREACH,65261.66666666667
+scenario_2_conservative_15,Scenario 2 Conservative Sensitivity 15%,911344,0.7056362227172458,0.5035373021422029,2.4915388004520813,151890.66666666666,BREACH,108388.16666666666
+scenario_3_overlay_20,Scenario 3 20% + High DTI / Low FICO Overlay,656599,0.5083920431800955,0.30629312260505254,1.515560408405647,109433.16666666667,BREACH,65930.66666666667
+scenario_4_decline_threshold_30,Scenario 4 20% + 30% Decline Threshold Sensitivity,521991,0.4041676441962616,0.2020687236212187,0.9998505832998104,86998.5,BREACH,43496.0
