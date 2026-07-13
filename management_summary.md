@@ -11,7 +11,7 @@ This is a historical accepted/booked-account simulation. It is not a real Loan O
 - Current policy cutoff: 25% PD.
 - Approval rate: 79.79%.
 - Approved bad rate: 17.64%.
-- Approved routed EL: 1.02B routed EL units.
+- Auto-approved routed EL: 1.022B routed EL units.
 
 ## Recommendation
 
@@ -22,7 +22,7 @@ Recommended implementation path: **Scenario 1 Recommended Candidate 20%** as a p
 - Approval rate: 49.47% (-30.32pp vs current).
 - Approved bad rate: 14.64% (-3.00pp vs current).
 - Bad capture in non-approved queue: 64.07% (+33.88pp vs current).
-- Approved routed EL: 511.3M routed EL units (49.96% lower auto-approved routed EL versus baseline).
+- Auto-approved routed EL: 511.3M routed EL units (49.96% lower auto-approved routed EL versus baseline).
 - Manual review volume: 652,585 accounts.
 - Manual review capacity status: BREACH.
 

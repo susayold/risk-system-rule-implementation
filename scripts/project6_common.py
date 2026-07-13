@@ -207,5 +207,15 @@ def format_money(value: float) -> str:
     return f"${value:,.0f}"
 
 
+def format_routed_el_units(value: float) -> str:
+    if abs(value) >= 1_000_000_000:
+        return f"{value / 1_000_000_000:.3f}B routed EL units"
+    if abs(value) >= 1_000_000:
+        return f"{value / 1_000_000:.1f}M routed EL units"
+    if abs(value) >= 1_000:
+        return f"{value / 1_000:.1f}K routed EL units"
+    return f"{value:,.0f} routed EL units"
+
+
 def pct(value: float) -> str:
     return f"{value:.2%}"

@@ -41,7 +41,7 @@ Recommended implementation approach:
 The recommended policy is selected using these criteria:
 
 1. Reduce approved bad rate.
-2. Reduce approved routed EL by at least 10% if possible.
+2. Reduce auto-approved routed EL by at least 10% if possible.
 3. Improve bad capture in manual review / decline / exception queues.
 4. Avoid approval-rate reduction beyond risk appetite where possible.
 5. Avoid manual-review overload unless mitigated by phased rollout or temporary staffing.

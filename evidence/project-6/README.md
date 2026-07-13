@@ -12,12 +12,12 @@ If Project 3 produces PD scores and cutoff options, how should Risk translate th
 
 ## Policy Scenarios
 
-| Scenario | Rule | Approval Rate | Approved Bad Rate | Approved EL |
+| Scenario | Rule | Approval Rate | Approved Bad Rate | Auto-approved routed EL |
 |---|---|---:|---:|---:|
-| Current policy | PD <= 25% approve | 79.79% | 17.64% | 1.02B routed EL units |
+| Current policy | PD <= 25% approve | 79.79% | 17.64% | 1.022B routed EL units |
 | Controlled pilot candidate | PD <= 20% approve | 49.47% | 14.64% | 511.3M routed EL units |
-| Conservative sensitivity | PD <= 15% approve | 29.44% | 12.13% | $252.3M |
-| Segment overlay | 20% policy plus high DTI / low FICO manual review | 49.16% | 14.61% | $507.8M |
+| Conservative sensitivity | PD <= 15% approve | 29.44% | 12.13% | 252.3M routed EL units |
+| Segment overlay | 20% policy plus high DTI / low FICO manual review | 49.16% | 14.61% | 507.8M routed EL units |
 | Decline threshold sensitivity | 20% approve, 30% manual-review upper band | 49.47% | 14.64% | 511.3M routed EL units |
 
 ## Why Decline Rate Is 0% in Most Scenarios

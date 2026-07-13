@@ -11,7 +11,7 @@ from project6_common import (
     REPORTS_DIR,
     SCENARIOS,
     ensure_dirs,
-    format_money,
+    format_routed_el_units,
     pct,
 )
 
@@ -133,13 +133,13 @@ If Project 3 produces PD scores and cutoff options, how should Risk translate th
 
 ## Policy Scenarios
 
-| Scenario | Rule | Approval Rate | Approved Bad Rate | Approved EL |
+| Scenario | Rule | Approval Rate | Approved Bad Rate | Auto-approved routed EL |
 |---|---|---:|---:|---:|
-| Current policy | PD <= 25% approve | {pct(baseline['approval_rate'])} | {pct(baseline['approved_bad_rate'])} | {format_money(baseline['approved_expected_loss'])} |
-| Controlled pilot candidate | PD <= 20% approve | {pct(recommended['approval_rate'])} | {pct(recommended['approved_bad_rate'])} | {format_money(recommended['approved_expected_loss'])} |
-| Conservative sensitivity | PD <= 15% approve | {pct(conservative['approval_rate'])} | {pct(conservative['approved_bad_rate'])} | {format_money(conservative['approved_expected_loss'])} |
-| Segment overlay | 20% policy plus high DTI / low FICO manual review | {pct(overlay['approval_rate'])} | {pct(overlay['approved_bad_rate'])} | {format_money(overlay['approved_expected_loss'])} |
-| Decline threshold sensitivity | 20% approve, 30% manual-review upper band | {pct(decline_sensitivity['approval_rate'])} | {pct(decline_sensitivity['approved_bad_rate'])} | {format_money(decline_sensitivity['approved_expected_loss'])} |
+| Current policy | PD <= 25% approve | {pct(baseline['approval_rate'])} | {pct(baseline['approved_bad_rate'])} | {format_routed_el_units(baseline['approved_expected_loss'])} |
+| Controlled pilot candidate | PD <= 20% approve | {pct(recommended['approval_rate'])} | {pct(recommended['approved_bad_rate'])} | {format_routed_el_units(recommended['approved_expected_loss'])} |
+| Conservative sensitivity | PD <= 15% approve | {pct(conservative['approval_rate'])} | {pct(conservative['approved_bad_rate'])} | {format_routed_el_units(conservative['approved_expected_loss'])} |
+| Segment overlay | 20% policy plus high DTI / low FICO manual review | {pct(overlay['approval_rate'])} | {pct(overlay['approved_bad_rate'])} | {format_routed_el_units(overlay['approved_expected_loss'])} |
+| Decline threshold sensitivity | 20% approve, 30% manual-review upper band | {pct(decline_sensitivity['approval_rate'])} | {pct(decline_sensitivity['approved_bad_rate'])} | {format_routed_el_units(decline_sensitivity['approved_expected_loss'])} |
 
 ## Why Decline Rate Is 0% in Most Scenarios
 
@@ -245,8 +245,8 @@ PD > 30%         -> Decline
 - Candidate approval rate: {pct(recommended['approval_rate'])}.
 - Current approved bad rate: {pct(baseline['approved_bad_rate'])}.
 - Candidate approved bad rate: {pct(recommended['approved_bad_rate'])}.
-- Current approved routed EL: {format_money(baseline['approved_expected_loss'])}.
-- Candidate approved routed EL: {format_money(recommended['approved_expected_loss'])}.
+- Current auto-approved routed EL: {format_routed_el_units(baseline['approved_expected_loss'])}.
+- Candidate auto-approved routed EL: {format_routed_el_units(recommended['approved_expected_loss'])}.
 
 The 20% candidate is not approved for immediate full rollout because it breaches approval-drop and manual-review capacity appetite. It is a controlled pilot candidate.
 
