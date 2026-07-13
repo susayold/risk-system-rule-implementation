@@ -109,9 +109,9 @@ window.PORTFOLIO_PROJECTS = {
       "The 20% scenario is a controlled pilot candidate because business-capacity limits are breached."
     ],
     employerValues: [
-      { title: "Model to rule", text: "I can translate PD and cutoff logic into exact, prioritized and testable decision requirements." },
-      { title: "Impact judgment", text: "I can quantify risk benefit, growth cost and operational workload before release." },
-      { title: "Change control", text: "I can design BRD traceability, UAT/SIT, ownership, rollback and post-release monitoring." }
+      { title: "Model to rule", text: "PD and cutoff logic are translated into exact, prioritized and testable decision requirements." },
+      { title: "Impact judgment", text: "Risk benefit, growth cost and operational workload are quantified before release." },
+      { title: "Change control", text: "BRD traceability, UAT/SIT, ownership, rollback and post-release monitoring form a controlled change process." }
     ],
     artifacts: [
       { label: "Risk System Rule Implementation README", type: "MD", href: "evidence/project-6/README.md", detail: "Scenario results and implementation position" },
