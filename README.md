@@ -1,6 +1,12 @@
 # Risk System Rule Implementation
 
-## [OPEN LIVE PROJECT](https://susayold.github.io/risk-system-rule-implementation/)
+<p align="left">
+  <a href="https://susayold.github.io/risk-system-rule-implementation/">
+    <img src="https://img.shields.io/badge/VIEW_LIVE_PROJECT-A66B13?style=for-the-badge&amp;logo=githubpages&amp;logoColor=white" height="40" alt="View live Risk System Rule Implementation project">
+  </a>
+</p>
+
+**Live website:** [English / Tiếng Việt](https://susayold.github.io/risk-system-rule-implementation/)
 
 Interactive website with English and Vietnamese views. The live project is the recommended starting point.
 
