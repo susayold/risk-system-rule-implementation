@@ -14,11 +14,11 @@ If Project 3 produces PD scores and cutoff options, how should Risk translate th
 
 | Scenario | Rule | Approval Rate | Approved Bad Rate | Approved EL |
 |---|---|---:|---:|---:|
-| Current policy | PD <= 25% approve | 79.79% | 17.64% | $1.02B |
-| Controlled pilot candidate | PD <= 20% approve | 49.47% | 14.64% | $511.3M |
+| Current policy | PD <= 25% approve | 79.79% | 17.64% | 1.02B routed EL units |
+| Controlled pilot candidate | PD <= 20% approve | 49.47% | 14.64% | 511.3M routed EL units |
 | Conservative sensitivity | PD <= 15% approve | 29.44% | 12.13% | $252.3M |
 | Segment overlay | 20% policy plus high DTI / low FICO manual review | 49.16% | 14.61% | $507.8M |
-| Decline threshold sensitivity | 20% approve, 30% manual-review upper band | 49.47% | 14.64% | $511.3M |
+| Decline threshold sensitivity | 20% approve, 30% manual-review upper band | 49.47% | 14.64% | 511.3M routed EL units |
 
 ## Why Decline Rate Is 0% in Most Scenarios
 
@@ -34,7 +34,7 @@ Scenario 4 was added as a decline-threshold sensitivity using a 30% decline thre
 
 No tightened scenario is recommended for immediate full rollout because all risk-reducing scenarios breach approval-drop and manual-review capacity appetite.
 
-Scenario 1 at 20% is the preferred **controlled pilot candidate** because it brings approved bad rate below the 16% appetite target and materially reduces expected loss. It still requires phased rollout, Operations capacity sign-off and close monitoring.
+Scenario 1 at 20% is the preferred **controlled pilot candidate** because it brings approved bad rate below the 16% appetite target and produces lower auto-approved routed EL. It still requires phased rollout, Operations capacity sign-off and close monitoring.
 
 Scenario 2 at 15% is conservative sensitivity only, not a recommended rollout path, because approval volume and manual-review workload impact are too severe.
 

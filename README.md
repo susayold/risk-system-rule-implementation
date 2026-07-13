@@ -16,7 +16,7 @@ This project translates probability-of-default and cutoff evidence into controll
 
 - 1.292 million scored matured accounts assessed.
 - 14.64% approved bad rate under the controlled candidate policy.
-- 49.96% approved expected-loss reduction relative to the baseline policy.
+- 49.96% lower auto-approved routed EL versus baseline.
 - 64.07% of historical bad accounts captured outside straight-through approval.
 - 88/88 implementation and validation checks passed.
 
@@ -41,7 +41,7 @@ This project translates probability-of-default and cutoff evidence into controll
 
 ## Analytical Boundary
 
-Policy impact is a historical accepted/booked-account backtest. It does not represent a real loan-origination-system implementation or a complete applicant-level approval simulation because rejected applicants do not have observed repayment outcomes.
+Policy impact is a historical accepted/booked-account backtest. This is a policy-routing simulation result, not a realised portfolio-loss reduction. It does not represent a real loan-origination-system implementation or a complete applicant-level approval simulation because rejected applicants do not have observed repayment outcomes.
 
 ## Contact
 

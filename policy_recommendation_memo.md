@@ -8,7 +8,7 @@ Proceed with **Scenario 1 Recommended Candidate 20%** only as a phased controlle
 
 Treat **Scenario 2 Conservative Sensitivity 15%** as conservative sensitivity only, not the recommended rollout path.
 
-Treat **Scenario 3 20% + High DTI / Low FICO Overlay** as optional overlay sensitivity. It adds 4,014 extra manual-review accounts and only about $3.5M incremental expected-loss reduction versus Scenario 1, so it should not be prioritized unless business policy requires DTI/FICO controls.
+Treat **Scenario 3 20% + High DTI / Low FICO Overlay** as optional overlay sensitivity. It adds 4,014 extra manual-review accounts and only about 3.5M routed EL units incremental routed-EL reduction versus Scenario 1, so it should not be prioritized unless business policy requires DTI/FICO controls.
 
 ## Manual Review Outcome Sensitivity
 
@@ -26,7 +26,7 @@ This sensitivity is not a production forecast. It is a business planning tool to
 
 ## Final Recommendation
 
-Scenario 1 — 20% cutoff remains the preferred controlled pilot candidate. It reduces approved bad rate below the 16% appetite and materially reduces expected loss, but it breaches approval-drop and manual-review capacity appetite. Therefore, it should not be rolled out immediately to the full population.
+Scenario 1 — 20% cutoff remains the preferred controlled pilot candidate. It reduces approved bad rate below the 16% appetite and produces lower auto-approved routed EL, but it breaches approval-drop and manual-review capacity appetite. Therefore, it should not be rolled out immediately to the full population.
 
 Recommended implementation approach:
 
@@ -41,7 +41,7 @@ Recommended implementation approach:
 The recommended policy is selected using these criteria:
 
 1. Reduce approved bad rate.
-2. Reduce approved expected loss by at least 10% if possible.
+2. Reduce approved routed EL by at least 10% if possible.
 3. Improve bad capture in manual review / decline / exception queues.
 4. Avoid approval-rate reduction beyond risk appetite where possible.
 5. Avoid manual-review overload unless mitigated by phased rollout or temporary staffing.

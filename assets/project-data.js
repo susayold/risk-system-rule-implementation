@@ -11,7 +11,7 @@ window.PORTFOLIO_PROJECTS = {
     metrics: [
       { value: "1.292M", label: "Scored matured accounts" },
       { value: "14.64%", label: "Candidate approved bad rate" },
-      { value: "49.96%", label: "Candidate EL reduction" },
+      { value: "49.96%", label: "Lower auto-approved routed EL" },
       { value: "64.07%", label: "Bad capture outside approval" },
       { value: "88/88", label: "Validation checks passed" }
     ],
@@ -30,7 +30,7 @@ window.PORTFOLIO_PROJECTS = {
       { name: "Approval rate", expression: "Approval Rate = Approved Accounts / Total Scored Accounts", meaning: "Measures business volume retained by each policy.", use: "Risk-growth trade-off." },
       { name: "Approved bad rate", expression: "Approved Bad Rate = Bad Approved Accounts / Approved Accounts", meaning: "Measures observed portfolio quality inside the approved population.", use: "Primary credit-risk appetite metric." },
       { name: "Bad capture", expression: "Bad Capture = Bad accounts in Review or Decline / Total Bad Accounts", meaning: "Measures how much historical bad outcome is moved outside straight-through approval.", use: "Policy effectiveness." },
-      { name: "Approved expected loss", expression: "Approved EL = SUM(PD x LGD x EAD) for approved accounts", meaning: "Measures modeled loss exposure retained after policy.", use: "Monetary policy impact." },
+      { name: "Approved routed EL", expression: "Approved EL = SUM(PD x LGD x EAD) for approved accounts", meaning: "Measures modeled loss exposure retained after policy.", use: "Monetary policy impact." },
       { name: "Manual review increase", expression: "Increase = (New review volume - Current review volume) / Current review volume", meaning: "Quantifies operational demand relative to the current 25% policy.", use: "Capacity sign-off and phased rollout." }
     ],
     process: [
@@ -49,10 +49,10 @@ window.PORTFOLIO_PROJECTS = {
         headers: ["Scenario", "Approve", "Review", "Decline", "Approved bad rate", "Approved EL"],
         rows: [
           ["Current 25%", "79.79%", "20.21%", "0.00%", "17.64%", "$1.022B"],
-          ["Candidate 20%", "49.47%", "50.53%", "0.00%", "14.64%", "$511.3M"],
+          ["Candidate 20%", "49.47%", "50.53%", "0.00%", "14.64%", "511.3M routed EL units"],
           ["Conservative 15%", "29.44%", "70.56%", "0.00%", "12.13%", "$252.3M"],
           ["20% + DTI/FICO overlay", "49.16%", "50.84%", "0.00%", "14.61%", "$507.8M"],
-          ["20% + 30% decline sensitivity", "49.47%", "40.42%", "10.11%", "14.64%", "$511.3M"]
+          ["20% + 30% decline sensitivity", "49.47%", "40.42%", "10.11%", "14.64%", "511.3M routed EL units"]
         ]
       },
       {
@@ -61,7 +61,7 @@ window.PORTFOLIO_PROJECTS = {
         headers: ["Criterion", "Candidate result", "Target", "Status"],
         rows: [
           ["Approved bad rate", "14.64%", "<= 16%", "PASS"],
-          ["Expected-loss reduction", "49.96%", ">= 10% if possible", "PASS"],
+          ["Auto-approved routed EL reduction", "49.96%", ">= 10% if possible", "PASS"],
           ["Approval-rate change", "-30.32 pp", "Not worse than -15 pp", "BREACH"],
           ["Manual-review volume increase", "+150.02%", "Not above +50%", "BREACH"],
           ["Bad-capture improvement", "+33.88 pp", "Improve materially", "PASS"]
@@ -88,7 +88,7 @@ window.PORTFOLIO_PROJECTS = {
       { tone: "info", text: "Customer experience and workload are proxies based on decision volumes and 10 minutes per review case." }
     ],
     decision: {
-      finding: "The 20% policy cuts approved bad rate by about 3.0 percentage points and approved expected loss by about 50%, while improving bad capture by 33.9 points. It also removes 30.3 points of approval and increases manual-review volume by 150%, so capacity is the binding constraint.",
+      finding: "The 20% policy cuts approved bad rate by about 3.0 percentage points and produces 49.96% lower auto-approved routed EL versus baseline, while improving bad capture by 33.9 points. It also removes 30.3 points of approval and increases manual-review volume by 150%, so capacity is the binding constraint.",
       recommendation: "Treat 20% as a controlled pilot candidate only. Phase rollout, secure Operations sign-off, monitor approval and queue outcomes, retain rollback triggers and do not interpret the booked-account backtest as full applicant-level production impact."
     },
     charts: [],

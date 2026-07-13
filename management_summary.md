@@ -11,7 +11,7 @@ This is a historical accepted/booked-account simulation. It is not a real Loan O
 - Current policy cutoff: 25% PD.
 - Approval rate: 79.79%.
 - Approved bad rate: 17.64%.
-- Approved expected loss: $1.02B.
+- Approved routed EL: 1.02B routed EL units.
 
 ## Recommendation
 
@@ -22,7 +22,7 @@ Recommended implementation path: **Scenario 1 Recommended Candidate 20%** as a p
 - Approval rate: 49.47% (-30.32pp vs current).
 - Approved bad rate: 14.64% (-3.00pp vs current).
 - Bad capture in non-approved queue: 64.07% (+33.88pp vs current).
-- Approved expected loss: $511.3M (49.96% reduction vs current).
+- Approved routed EL: 511.3M routed EL units (49.96% lower auto-approved routed EL versus baseline).
 - Manual review volume: 652,585 accounts.
 - Manual review capacity status: BREACH.
 
@@ -44,6 +44,6 @@ Scenario 2 at 15% is the most conservative risk-reduction scenario, with approve
 
 Scenario 1 at 20% is the more balanced controlled-pilot candidate. It still breaches capacity appetite, so the correct recommendation is not full rollout; it is phased pilot, capacity planning and close monitoring.
 
-Scenario 3 overlay provides only marginal incremental benefit versus Scenario 1: it moves 4,014 additional accounts into manual review and reduces approved expected loss by about $3.5M. It should not be prioritized unless the business specifically wants DTI/FICO overlay controls.
+Scenario 3 overlay provides only marginal incremental benefit versus Scenario 1: it moves 4,014 additional accounts into manual review and produces lower auto-approved routed EL by about 3.5M routed EL units. It should not be prioritized unless the business specifically wants DTI/FICO overlay controls.
 
 Scenario 4 adds a 30% decline threshold sensitivity. It creates an actual decline population in the historical backtest: decline rate 10.11%. This validates the decline path beyond synthetic UAT cases.

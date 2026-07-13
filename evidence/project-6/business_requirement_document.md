@@ -55,8 +55,8 @@ PD > 30%         -> Decline
 - Candidate approval rate: 49.47%.
 - Current approved bad rate: 17.64%.
 - Candidate approved bad rate: 14.64%.
-- Current approved expected loss: $1.02B.
-- Candidate approved expected loss: $511.3M.
+- Current approved routed EL: 1.02B routed EL units.
+- Candidate approved routed EL: 511.3M routed EL units.
 
 The 20% candidate is not approved for immediate full rollout because it breaches approval-drop and manual-review capacity appetite. It is a controlled pilot candidate.
 

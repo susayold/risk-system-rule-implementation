@@ -155,7 +155,7 @@ Scenario 4 was added as a decline-threshold sensitivity using a 30% decline thre
 
 No tightened scenario is recommended for immediate full rollout because all risk-reducing scenarios breach approval-drop and manual-review capacity appetite.
 
-Scenario 1 at 20% is the preferred **controlled pilot candidate** because it brings approved bad rate below the 16% appetite target and materially reduces expected loss. It still requires phased rollout, Operations capacity sign-off and close monitoring.
+Scenario 1 at 20% is the preferred **controlled pilot candidate** because it brings approved bad rate below the 16% appetite target and produces lower auto-approved routed EL. It still requires phased rollout, Operations capacity sign-off and close monitoring.
 
 Scenario 2 at 15% is conservative sensitivity only, not a recommended rollout path, because approval volume and manual-review workload impact are too severe.
 
@@ -245,8 +245,8 @@ PD > 30%         -> Decline
 - Candidate approval rate: {pct(recommended['approval_rate'])}.
 - Current approved bad rate: {pct(baseline['approved_bad_rate'])}.
 - Candidate approved bad rate: {pct(recommended['approved_bad_rate'])}.
-- Current approved expected loss: {format_money(baseline['approved_expected_loss'])}.
-- Candidate approved expected loss: {format_money(recommended['approved_expected_loss'])}.
+- Current approved routed EL: {format_money(baseline['approved_expected_loss'])}.
+- Candidate approved routed EL: {format_money(recommended['approved_expected_loss'])}.
 
 The 20% candidate is not approved for immediate full rollout because it breaches approval-drop and manual-review capacity appetite. It is a controlled pilot candidate.
 
@@ -298,7 +298,7 @@ I can translate a credit risk scorecard into business rules, quantify policy imp
 
 ## Business Value
 
-The project shows how Risk reduces approved bad rate and expected loss while controlling operational workload and release risk.
+The project shows how Risk changes approval routing, approved bad rate and auto-approved routed EL while controlling operational workload and release risk.
 
 ## Tools
 
@@ -306,7 +306,7 @@ Python, Excel, CSV control packs, risk governance documentation.
 
 ## Interview Story
 
-Project 3 gives PD and cutoff logic. Project 6 takes that output and asks: if Risk wants to tighten policy, what happens to approval rate, bad rate, expected loss, manual review volume and release risk? I then turn the chosen scenario into a rule matrix, UAT/SIT cases, rollback plan and post-release monitoring.
+Project 3 gives PD and cutoff logic. Project 6 takes that output and asks: if Risk wants to tighten policy, what happens to approval rate, bad rate, auto-approved routed EL, manual review volume and release risk? I then turn the chosen scenario into a rule matrix, UAT/SIT cases, rollback plan and post-release monitoring.
 """
     (PROJECT / "recruiter_summary.md").write_text(recruiter, encoding="utf-8")
 
