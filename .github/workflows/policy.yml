@@ -41,7 +41,8 @@ jobs:
       - uses: actions/checkout@v6
       - run: |
           docker build -t policy-lab .
-          docker run -d -p 127.0.0.1:8080:8080 policy-lab
-          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8080/openapi.json >/dev/null
+          docker run --name policy-check -d -p 127.0.0.1:8080:8080 policy-lab
+          trap 'docker logs policy-check' EXIT
+          curl --retry 15 --retry-delay 1 --retry-all-errors -fsS http://127.0.0.1:8080/openapi.json >/dev/null
           curl -fsS -H 'Content-Type: application/json' -d '{"policy":3,"pd":0.185,"dti":38,"fico":645}' http://127.0.0.1:8080/simulate | jq -e '.rule=="CR030" and .route=="M" and .event==1'
 

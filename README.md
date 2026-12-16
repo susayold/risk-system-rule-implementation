@@ -1,50 +1,39 @@
-# Risk System Rule Implementation
+# Credit Risk System & Policy Implementation
 
-<p align="left">
-  <a href="https://susayold.github.io/risk-system-rule-implementation/">
-    <img src="https://img.shields.io/badge/VIEW_LIVE_PROJECT-A66B13?style=for-the-badge&amp;logo=githubpages&amp;logoColor=white" height="40" alt="View live Risk System Rule Implementation project">
-  </a>
-</p>
+[Open Credit Policy Lab](https://susayold.github.io/risk-system-rule-implementation/) · [English](https://susayold.github.io/risk-system-rule-implementation/?lang=en) · [Decision memo](public/Policy.pdf) · [Workbook](public/Policy.xlsx) · [BRD, controls and interview guide](GUIDE.md)
 
-**Live website:** [English / Tiếng Việt](https://susayold.github.io/risk-system-rule-implementation/)
+**Hold full rollout.** Reducing the PD cutoff from 25% to 20% moves 391,570 of 1,291,521 matured accounts out of automatic approval. The auto bad rate falls from 17.64% to 14.64% while review volume rises 150.02%. The proposed 20% rule misses both the auto-volume and review limits. None of 371 distinct historical routes across 6,110 settings clears all four study constraints.
 
-Interactive website with English and Vietnamese views. The live project is the recommended starting point.
+## Review in three minutes
 
-This project translates probability-of-default and cutoff evidence into controlled credit policy rules, impact simulation, business requirements, UAT/SIT, release controls, rollback and post-implementation monitoring.
+1. [Route a synthetic case](https://susayold.github.io/risk-system-rule-implementation/?policy=3#simulator). See both DTI and FICO reasons.
+2. [Compare alternatives](https://susayold.github.io/risk-system-rule-implementation/#optimize). Compare #231 with the zero-direct-decline #250.
+3. [Raise staffing to 132](https://susayold.github.io/risk-system-rule-implementation/?staff=132#operations). Inspect the daily balance and combined shock.
+4. [Review integration evidence](https://susayold.github.io/risk-system-rule-implementation/?filter=5#tests). The 141 V2 checks include nine executed SIT checks.
 
-## Key Results
+## Reproduce from repository root
 
-- 1.292 million scored matured accounts assessed.
-- 14.64% approved bad rate under the controlled candidate policy.
-- 49.96% lower auto-approved routed EL versus baseline.
-- 64.07% of historical bad accounts captured outside straight-through approval.
-- 88/88 implementation and validation checks passed.
+Use Python 3.12 and Node 24. Install requirements with `pip install -r requirements.txt openpyxl`. Verify the distributed snapshot first with `python lab/verify.py`. For a fresh run in a scratch clone:
 
-## What The Project Demonstrates
+```sh
+python lab/study.py
+python lab/check.py
+python lab/verify.py --replay
+npm ci
+npx playwright install chromium
+node lab/build.mjs
+python -m http.server 8491 --bind 127.0.0.1
+```
 
-- Baseline, candidate, sensitivity and segment-overlay policy scenarios.
-- Rule priority, exact cutoff boundaries and exception handling.
-- Approval, bad-rate, bad-capture, expected-loss and workload impacts.
-- Business requirements and end-to-end metric traceability.
-- UAT/SIT cases, evidence ownership and release readiness.
-- Rollback triggers, incident handling and post-release monitoring.
+Run `node lab/webtest.mjs` in a second shell. To run the synthetic API use `uvicorn engine:app --app-dir lab --host 127.0.0.1 --port 8080` or build the Dockerfile and bind 127.0.0.1:8080 to container port 8080. Interactive schema at /docs. The hosted page needs no server API.
 
-## Explore The Project
+The published spreadsheet and PDF are frozen review outputs. For a new release review the commentary against the new run, use `python lab/report.py` and `node lab/book.mjs` (requires the separate OpenAI artifact-tool runtime), then run `python lab/manifest.py`, `python lab/verify.py` and rebuild the web assets. Commit the generated index and its hashed files together. CI reruns the historical pipeline, browser suite and container.
 
-- [Project overview](https://susayold.github.io/risk-system-rule-implementation/)
-- [Start with the packaged review page](OPEN_THIS_FIRST.html)
-- [Executive summary](EXECUTIVE_SUMMARY.md)
-- [Policy recommendation](policy_recommendation_memo.md)
-- [Validation summary](VALIDATION_SUMMARY.md)
-- [Limitations](LIMITATIONS.md)
-- [Artifact index](ARTIFACT_INDEX.md)
+## Evidence boundary
 
-## Analytical Boundary
+The [protocol](PROTOCOL.md) predates the extended search. [Data audit](public/audit.json), [reconciliation](public/reconcile.csv), [tests](public/tests.csv) and [asset hashes](public/manifest.json) document the release. Browser charts use bundled aggregates, with synthetic cases for decision replay. The frozen booked-account input and V1 sources predate this release. Score-decile PD used outcomes from the same pool. No rejected-applicant outcomes, actual bank policies or production implementation are represented. Auto-route EL is not a realized loss reduction.
 
-Policy impact is a historical accepted/booked-account backtest. This is a policy-routing simulation result, not a realised portfolio-loss reduction. It does not represent a real loan-origination-system implementation or a complete applicant-level approval simulation because rejected applicants do not have observed repayment outcomes.
+V1 documents, the original reports, packaged HTML and 88 historical checks are retained for reproducibility. V1 SIT rows were prefilled design records. Use the executed V2 evidence in public/ for current results. The compatibility generator now runs the V2 integration suite. Original Project 3 / Project 6 references refer to upstream source-package numbering.
 
-## Contact
+Nguyễn Phạm Khôi Nguyên · [Portfolio](https://susayold.github.io/financial-risk-analytics-portfolio/)
 
-- Nguyen Pham Khoi Nguyen
-- Phone: 0865385817
-- Email: nguyen28052005@gmail.com
