@@ -1,0 +1,1 @@
+{"private":true,"type":"module","scripts":{"build":"vite build","test":"node lab/webtest.mjs"},"devDependencies":{"vite":"^6.4.1","playwright":"^1.56.1","typescript":"^5.9.3"}}

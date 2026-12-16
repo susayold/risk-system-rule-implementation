@@ -77,18 +77,17 @@ def build_uat_cases() -> pd.DataFrame:
 
 
 def build_sit_cases() -> pd.DataFrame:
-    rows = [
-        ("SIT001", "Input field mapping", "Account-level score input contains loan_id, PD, bad_flag, EAD, LGD, FICO and DTI", "All required fields mapped or documented fallback", "PASS", "Positive integration path"),
-        ("SIT002", "Score feed", "Project 3 formula PD rebuilt at account level", "PD populated for scored population", "PASS", "Positive integration path"),
-        ("SIT003", "Rule execution", "Policy scenarios run through decision engine", "Decision output generated for each scenario", "PASS", "Positive integration path"),
-        ("SIT004", "Exception routing", "Synthetic missing/invalid PD cases", "Missing PD to Manual Review; invalid PD to Exception Queue", "PASS", "Exception path"),
-        ("SIT005", "Segment overlay", "High DTI / low FICO cases under 20% policy", "Overlay routes otherwise approved accounts to Manual Review", "PASS", "Policy overlay path"),
-        ("SIT006", "Reporting feed", "Scenario summary, ops workload and segment impact tables", "Dashboard/reporting-ready CSV outputs generated", "PASS", "Reporting integration path"),
-        ("SIT007", "End-to-end evidence", "02 simulate -> 03 rules -> 04 tests -> 05 validation from included policy input", "Quick package pipeline can be rerun from included policy input using scripts 02-05; full account-level rebuild requires Project 0 Data Core", "PASS", "Package reproducibility path"),
-        ("SIT008", "Scoring feed failure path", "5% records returned with NULL PD", "All NULL PD records are routed to Manual Review or Data Exception queue; pipeline completes without crashing; exception count is logged", "PASS", "Negative integration test for missing PD values"),
-        ("SIT009", "PD scale mismatch failure path", "PD values sent as 20 instead of 0.20", "Invalid PD values greater than 1 are routed to Exception Queue; release blocked until feed mapping is corrected", "PASS", "Negative integration test for score scale mismatch"),
-    ]
-    return pd.DataFrame(rows, columns=["sit_id", "integration_area", "input_or_process", "expected_output", "status", "notes"])
+    """Regenerate executed evidence and export the nine contract checks."""
+    import subprocess
+    import sys
+    subprocess.run([sys.executable, "lab/check.py"], cwd=PROJECT, check=True)
+    rows = pd.read_csv(PROJECT / "public/tests.csv")
+    sit = rows.loc[rows["requirement"].eq("BR5")].copy()
+    if set(sit["id"]) != {f"SIT{i:03}" for i in range(1, 10)} or len(sit) != 9:
+        raise ValueError("SIT coverage incomplete")
+    return pd.DataFrame(dict(sit_id=sit.id, integration_area="V2 integration",
+        input_or_process=sit.input, expected_output=sit.expected,
+        status=sit.result, notes=sit.actual))
 
 
 def write_release_checklist() -> None:
@@ -140,19 +139,15 @@ def main() -> None:
         columns=["run_timestamp", "evidence_type", "script_used", "input_file", "output_file", "case_count", "pass_count", "status", "notes"],
     ).to_csv(PROJECT / "test_evidence_log.csv", index=False)
 
-    pd.DataFrame(
-        [
-            ("Rule matrix exists", "credit_decision_rule_matrix.csv", "PASS"),
-            ("UAT exact boundary cases exist", "uat_test_cases.csv", "PASS"),
-            ("UAT exception cases exist", "uat_test_cases.csv", "PASS"),
-            ("SIT integration cases exist", "sit_test_cases.csv", "PASS"),
-            ("SIT negative cases exist", "sit_test_cases.csv", "PASS"),
-            ("Release checklist exists", "release_checklist.csv", "PASS"),
-            ("Release evidence columns exist", "release_checklist.csv", "PASS"),
-            ("Manual review outcome sensitivity exists", "reports/manual_review_outcome_sensitivity.csv", "PASS"),
-        ],
-        columns=["validation_item", "evidence_file", "status"],
-    ).to_csv(PROJECT / "validation_checklist.csv", index=False)
+    evidence = []
+    for name in ["credit_decision_rule_matrix.csv", "uat_test_cases.csv",
+                 "sit_test_cases.csv", "release_checklist.csv",
+                 "reports/manual_review_outcome_sensitivity.csv"]:
+        present = (PROJECT / name).is_file() and (PROJECT / name).stat().st_size > 0
+        evidence.append(("File present", name, "PASS" if present else "FAIL"))
+    pd.DataFrame(evidence, columns=["validation_item", "evidence_file", "status"]).to_csv(
+        PROJECT / "validation_checklist.csv", index=False
+    )
 
     print(f"UAT cases generated: {len(uat)}; pass: {(uat['status'] == 'PASS').sum()}")
     print(f"SIT cases generated: {len(sit)}; pass: {(sit['status'] == 'PASS').sum()}")

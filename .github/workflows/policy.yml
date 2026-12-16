@@ -1,0 +1,47 @@
+name: Policy evidence
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt openpyxl
+      - run: python lab/verify.py
+      - run: |
+          cp public/tests.json /tmp/expected.json
+          python lab/study.py
+          python lab/check.py
+          python lab/verify.py --replay
+          python - <<'PY'
+          import json
+          def rows(p):return [r[:6] for r in json.load(open(p))]
+          assert rows('/tmp/expected.json')==rows('public/tests.json')
+          PY
+  website:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci && npx playwright install --with-deps chromium
+      - run: |
+          node lab/build.mjs
+          git diff --exit-code index.html
+          python -m http.server 8491 --bind 127.0.0.1 >/tmp/http.log 2>&1 &
+          node lab/webtest.mjs
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: |
+          docker build -t policy-lab .
+          docker run -d -p 127.0.0.1:8080:8080 policy-lab
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8080/openapi.json >/dev/null
+          curl -fsS -H 'Content-Type: application/json' -d '{"policy":3,"pd":0.185,"dti":38,"fico":645}' http://127.0.0.1:8080/simulate | jq -e '.rule=="CR030" and .route=="M" and .event==1'
+

@@ -1,0 +1,7 @@
+pandas==2.3.3
+numpy==2.4.4
+duckdb==1.5.5
+fastapi==0.162.2
+uvicorn>=0.30
+httpx==0.28.1
+reportlab>=4.2

@@ -1,0 +1,57 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "policy": {
+      "maximum": 4,
+      "minimum": 0,
+      "title": "Policy",
+      "type": "integer"
+    },
+    "pd": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Pd"
+    },
+    "dti": {
+      "maximum": 999,
+      "minimum": 0,
+      "title": "Dti",
+      "type": "number"
+    },
+    "fico": {
+      "maximum": 850,
+      "minimum": 300,
+      "title": "Fico",
+      "type": "number"
+    },
+    "custom": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Custom"
+    }
+  },
+  "required": [
+    "policy",
+    "pd",
+    "dti",
+    "fico"
+  ],
+  "title": "Example",
+  "type": "object"
+}

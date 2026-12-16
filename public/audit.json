@@ -1,0 +1,42 @@
+{
+  "source": "project6_policy_input.csv.gz",
+  "sha256": "0801291ad4cc841a9d565a53049cd4b43270d79a47e9051a1ebeb723cade3e03",
+  "rows": 1347681,
+  "duplicates": 0,
+  "missing": {
+    "loan_id": 0,
+    "application_month": 0,
+    "matured_flag": 0,
+    "bad_flag": 0,
+    "predicted_pd": 0,
+    "risk_grade": 0,
+    "ead": 0,
+    "lgd": 0,
+    "expected_loss": 0,
+    "dti": 0,
+    "dti_band": 0,
+    "fico": 0,
+    "fico_band": 0,
+    "purpose": 0,
+    "segment_overlay_flag": 0
+  },
+  "mature": 1291521,
+  "excluded": 56160,
+  "levels": [
+    0.0852319318273173,
+    0.1311719051026586,
+    0.1462936758463045,
+    0.1754251700680272,
+    0.1913770585553211,
+    0.2056294882353393,
+    0.2203391130888445,
+    0.2496591956255188,
+    0.2707462755231136,
+    0.3317074291315068
+  ],
+  "start": "2007-06-01",
+  "end": "2017-12-01",
+  "recent": "2017-01-01",
+  "extreme": 373,
+  "events": 260403
+}

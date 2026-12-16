@@ -3,3 +3,8 @@ Thumbs.db
 *.tmp
 __pycache__/
 .venv/
+node_modules/
+*.sqlite*
+dist/
+.vite/
+
