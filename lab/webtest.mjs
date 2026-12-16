@@ -31,6 +31,16 @@ for(let width of [375,768,1366]){
  }
 }
 console.log('views',count)
+const study=JSON.parse(fs.readFileSync('public/study.json'))
+const near=study.grid.filter(row=>row.gaps.filter(Boolean).length===1).length
+await go('?lang=en#home')
+const verdict=await p.locator('.verdict').innerText()
+assert(verdict.includes(study.q.feasible+' of '+study.q.unique+' feasible'))
+assert(verdict.includes(near+' policies meet 3 of 4 constraints.'))
+assert(verdict.includes(study.q.tried.toLocaleString('en-US')+' configurations evaluated.'))
+assert(verdict.includes('FULL ROLLOUT ON HOLD'))
+await go('?lang=en#rollout')
+assert((await get()).includes('No rollout share from 1% to 100% meets all conditions.'))
 await go('?lang=en#simulator')
 const tests=JSON.parse(fs.readFileSync('public/tests.json'))
 let routes=0
