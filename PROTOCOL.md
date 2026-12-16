@@ -1,0 +1,5 @@
+# Policy lab 2.0 | Frozen analysis design
+Base 63b0429. Reconcile five historical scenarios on matured rows only, retaining extreme DTI values under the supplied convention. Exclude outcomes from routing. Score PD is mapped from decile outcomes on the same pool. Later months are descriptive stability checks only. No independent model or reject validation.
+
+Compare integer auto cutoffs 15–30%, upper limits 25–40% strictly above auto, optional overlay DTI >= 30/35/40/45/50 or FICO < 620/640/660/680/700. Collapse identical route assignments. Require approved event rate <=16%, auto share loss <=15 pp, review growth <=50%, routed EL reduction >=10%. Maximize capture, break ties by approvals, then fewer declines. Report zero feasible honestly and disclose declines. Show nearest by number of misses then sum of breaches in percentage points. Revisit 20/35 separately. Conditional binomial resampling (2,000 draws), early vs last 12 mature months and subgroup cuts. Economic and daily load assumptions are illustrative. No applicant, regulatory, or production decision.
+
