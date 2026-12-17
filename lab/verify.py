@@ -1,11 +1,23 @@
+"""Verify a published snapshot, or the recalculated outputs in replay mode."""
+import argparse
+
+# The evidence checks below use assertions. Never emit a success receipt when
+# Python's optimization mode would compile those checks out.
+if not __debug__:
+    raise SystemExit("Verification requires assertions: unset PYTHONOPTIMIZE and omit -O/-OO.")
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--replay", action="store_true", help="check recalculated outputs without comparing their snapshot hashes")
+args = parser.parse_args()
+
 from pathlib import Path
-import json,hashlib,csv,math,sys
+import json,hashlib,csv,math
 from openpyxl import load_workbook
 from ops import econ,queue
 from engine import policies
 P=Path('public')
 def read(k):return json.loads((P/(k+'.json')).read_text())
-if '--replay' not in sys.argv:
+if not args.replay:
  for f,h in read('manifest').items():
   assert hashlib.sha256((P/f).read_bytes()).hexdigest()==h,f
 s=read('study');g=s['grid'];q=s['q'];tests=read('tests')
