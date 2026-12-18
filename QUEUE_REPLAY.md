@@ -21,4 +21,6 @@ The command first checks the same **210** daily rows published in [the frozen qu
 
 At **132** staff the combined stress still ends day 30 with **41,780** cases waiting, after peaking at **42,020**. At **337**, the queue recovers by day 30 but is not empty at every day end (it peaks at 40). That distinction is why the threshold for this specific condition is 338. During the closure, 5,053 modeled cases arrive while capacity is zero, regardless of staffing.
 
+In the Operations page, the minimum uses the selected stress, rollout percentage, time horizon and opening queue. The figures above hold those other controls at the documented defaults.
+
 These are sensitivity checks under simulated inflow, capacity and service time. They neither forecast a bank queue nor provide a staffing budget or authorize a cutoff or rollout. See the [study protocol and decision boundary](GUIDE.md).

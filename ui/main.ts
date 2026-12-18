@@ -90,12 +90,12 @@ function impact(){
  table(['Policy','Final auto + review','EAD','EL',L('Nhân công','Labor'),L('Đóng góp','Contribution')],[[b,r.decl,'Baseline'],...[...new Set([r.decl,20,30,40])].map(z=>[v,z,'#'+idx])].map(([x,d,k]:any)=>[k+' · '+d+'%',...econ(x,d).map((n,i)=>i?mn(n):fmt(n))]))+note(L('Giả định duyệt ngẫu nhiên phần còn lại của nhóm review. Đóng góp = EAD sau review × (lợi suất − vốn − khác) − EL sau review − nhân công. Cùng kỳ giả định, đơn vị dữ liệu gốc. Không phải lợi nhuận đã ghi nhận.','Remaining reviews pass at random. Contribution = final EAD × (yield − funding − other) − final EL − labor. Same hypothetical period in source units. No realized profit is measured.')))
 }
 const shocks=()=>en?['Normal','Volume +30%','Staff −20%','Time +50%','5% missing PD','Combined','Holiday D7']:['Bình thường','Hồ sơ +30%','Nhân sự −20%','Thời gian +50%','5% thiếu PD','Kết hợp','Nghỉ ngày 7']
-function queue(mode=r.shock,roll=r.roll){
+function queue(mode=r.shock,roll=r.roll,staff=r.staff){
  const rate=rev(b)+(rev(v)-rev(b))*roll/100,log=[],fifo=[[0,r.opening]]
  for(let t=1;t<=r.days;t++){
  let hot=t>=5&&t<=14,on=k=>hot&&(mode===k||mode===5)
  let inc=Math.round(r.vol*(on(1)?1.3:1)*(on(4)?.05+.95*rate:rate))
- let cap=mode===6&&t===7?0:Math.floor(Math.floor(r.staff*(on(2)?.8:1))*r.hours*60*r.util/100/(r.time*(on(3)?1.5:1)))
+ let cap=mode===6&&t===7?0:Math.floor(Math.floor(staff*(on(2)?.8:1))*r.hours*60*r.util/100/(r.time*(on(3)?1.5:1)))
  fifo.push([t,inc]);let left=cap
  while(fifo.length&&left>=fifo[0][1])left-=fifo.shift()[1]
  if(fifo.length){fifo[0][1]-=left;left=0}
@@ -104,11 +104,29 @@ function queue(mode=r.shock,roll=r.roll){
  return log
 }
 const peak=(log,k)=>Math.max(...log.map(x=>x[k]))
+function minimumDailyStaff(){
+ // Capacity is nondecreasing with headcount under each scenario. Search the
+ // same modeled staffing range as the input, using the same daily FIFO.
+ let [low,high]=bounds.staff
+ const clears=staff=>queue(r.shock,r.roll,staff).every(row=>row[4]===0)
+ if(!clears(high))return null
+ while(low<high){
+  const mid=Math.floor((low+high)/2)
+  if(clears(mid))high=mid
+  else low=mid+1
+ }
+ return low
+}
 function opsFields(){return fields(num('vol',L('Hồ sơ / ngày','Cases / day')),num('staff',L('Nhân viên','Staff')),num('hours',L('Giờ / ngày','Hours / day')),num('util',L('Hữu ích %','Utilization %')),num('time',L('Phút / hồ sơ','Minutes / case')),num('opening',L('Tồn đầu kỳ','Opening queue')),num('sla',L('SLA · ngày','SLA · days')),sel('days',L('Số ngày','Days'),[30,60,90],[30,60,90]),sel('shock',L('Cú sốc','Stress'),shocks()),num('roll','Rollout %'))}
 function operations(){
  let log=queue(),max=Math.max(1,peak(log,4)),last=log.at(-1)
  let head=['Day','In','Capacity','Done','Backlog','SLA']
- return box(L('Năng lực thẩm định','Review capacity'),opsFields()+cards(['FTE · min',fmt(Math.ceil(log[0][1]*r.time/(r.hours*60*r.util/100)))],['In / day',fmt(log[0][1])],['Capacity',fmt(log[0][2])],['Backlog · D'+r.days,fmt(last[4])]))+
+ const minStaff=minimumDailyStaff(),closureWithArrivals=r.shock===6&&log[6][1]>0
+ const staffLabel=minStaff!==null?fmt(minStaff)
+  :closureWithArrivals?L('Không khả thi','Not achievable'):L('Ngoài khoảng mô phỏng','Outside modeled range')
+ const staffNote=minStaff!==null?L('Theo thiết lập đang chọn','Under selected settings')
+  :closureWithArrivals?L('Ngày 7 không thẩm định','No reviews on day 7'):L('Tối đa 5.000 người','Limit: 5,000 staff')
+ return box(L('Năng lực thẩm định','Review capacity'),opsFields()+cards([L('Nhân sự tối thiểu để không tồn cuối ngày','Min staff for zero daily backlog'),'<span id="min-daily-staff">'+staffLabel+'</span>',staffNote],['In / day',fmt(log[0][1])],['Capacity',fmt(log[0][2])],['Backlog · D'+r.days,fmt(last[4])])+note(L('Đây là kết quả mô phỏng theo công suất và cú sốc đã chọn, không phải đề xuất tuyển người.','This is a simulation under the selected capacity and stress assumptions, not a hiring recommendation.')))+
  box(L('Tồn cuối ngày · cam là số quá hạn','Closing backlog · orange shows overdue cases'),`<div class="hist">${log.map(([t,,,,bal,late])=>`<i title="D${t} · ${bal} / ${late}" style="height:${bal*100/max}%"><b style="height:${late*100/(bal||1)}%"></b></i>`).join('')}</div>`+note('D1 — D'+r.days+' · '+(peak(log,4)?L('Đỉnh','Peak')+' '+fmt(peak(log,4)):L('Không có hồ sơ tồn cuối ngày trong kỳ.','All daily queues cleared within the day.'))+' · FIFO · '+L('Số còn lại cuối ngày thứ SLA trở đi được tính quá hạn. Cú sốc từ ngày 5 đến 14, trừ ngày nghỉ.','Outstanding at close of SLA day counts as overdue. Stress runs D5–14 except the holiday.'))+btn('CSV ↓','id="csv"')+'<details><summary>'+L('Nhật ký ngày','Daily ledger')+'</summary>'+table(head,log)+'</details>')+
  box(L('So sánh cú sốc','Stress comparison'),table(['Stress','Peak','End',L('Quá hạn tối đa','Peak overdue'),L('Ngày hết tồn','Queue cleared')],shocks().map((s,i)=>{let x=queue(i);return [s,fmt(peak(x,4)),fmt(x.at(-1)[4]),fmt(peak(x,5)),!peak(x,4)?L('Không tồn','No backlog'):x.find(y=>y[0]>(i===6?7:14)&&!y[4])?.[0]||L('Còn tồn cuối kỳ','Still pending')]})))
 }

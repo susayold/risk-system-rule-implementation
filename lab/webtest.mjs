@@ -56,6 +56,17 @@ for(let [br,id,input,exp,act] of tests){
 }
 console.log('route comparisons',routes)
 await go('?lang=en#operations')
+const minStaff=()=>p.locator('#min-daily-staff').innerText()
+assert.equal(await minStaff(),'132')
+await sel('shock',5)
+assert.equal(await minStaff(),'338')
+await sel('shock',6)
+assert.equal(await minStaff(),'Not achievable')
+assert((await get()).includes('No reviews on day 7'))
+await sel('shock',0)
+await set('opening',10000)
+assert.equal(await minStaff(),'393')
+await set('opening',0)
 const records=fs.readFileSync('public/queue.csv','utf8').trim().split(/\r?\n/).slice(1)
 for(let i=0;i<=6;i++){
  await sel('shock',i)
