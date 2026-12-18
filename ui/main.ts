@@ -89,6 +89,8 @@ function impact(){
  `<div class="actions">${[L('Thận trọng','Low'),'Base',L('Tích cực','High')].map((x,i)=>btn(x,'data-econ="'+i+'"')).join('')}</div>`+
  table(['Policy','Final auto + review','EAD','EL',L('Nhân công','Labor'),L('Đóng góp','Contribution')],[[b,r.decl,'Baseline'],...[...new Set([r.decl,20,30,40])].map(z=>[v,z,'#'+idx])].map(([x,d,k]:any)=>[k+' · '+d+'%',...econ(x,d).map((n,i)=>i?mn(n):fmt(n))]))+note(L('Giả định duyệt ngẫu nhiên phần còn lại của nhóm review. Đóng góp = EAD sau review × (lợi suất − vốn − khác) − EL sau review − nhân công. Cùng kỳ giả định, đơn vị dữ liệu gốc. Không phải lợi nhuận đã ghi nhận.','Remaining reviews pass at random. Contribution = final EAD × (yield − funding − other) − final EL − labor. Same hypothetical period in source units. No realized profit is measured.')))
 }
+const shockIds=['base','volume-surge','staff-shortage','slower-review','missing-pd','combined','holiday-d7']
+const queueFilename=()=>`queue-p${idx}-${shockIds[r.shock]}-${r.roll}pct-${r.days}d-staff${r.staff}-vol${r.vol}-h${r.hours}-util${r.util}-min${r.time}-open${r.opening}-sla${r.sla}.csv`
 const shocks=()=>en?['Normal','Volume +30%','Staff −20%','Time +50%','5% missing PD','Combined','Holiday D7']:['Bình thường','Hồ sơ +30%','Nhân sự −20%','Thời gian +50%','5% thiếu PD','Kết hợp','Nghỉ ngày 7']
 function queue(mode=r.shock,roll=r.roll,staff=r.staff){
  const rate=rev(b)+(rev(v)-rev(b))*roll/100,log=[],fifo=[[0,r.opening]]
@@ -197,7 +199,7 @@ document.addEventListener('click',async(e:any)=>{
  else if(el.id==='reset')r={...defaults,lang:r.lang}
  else if(el.id==='copy'){try{await navigator.clipboard.writeText(location.href);el.innerText='✓'}catch{prompt('URL',location.href)}return}
  else if(el.id==='csv'){
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['Day,Incoming,Capacity,Done,Backlog,Overdue\n'+queue().join('\n')],{type:'text/csv'}));a.download='queue-'+idx+'.csv';a.click();return
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['Day,Incoming,Capacity,Done,Backlog,Overdue\n'+queue().join('\n')],{type:'text/csv'}));a.download=queueFilename();a.click();return
  }else if(i!==undefined){r.policy=presets.includes(+i)?presets.indexOf(+i):5;[r.a,r.u,r.h,r.f]=grid[i].cfg}
  else if(demo){Object.assign(r,{policy:demo==='1'?3:1,p:demo==='1'?18.5:demo==='4'?2000:20,t:38,s:645,missing:+(demo==='3')})}
  else if(j!==undefined){[r.margin,r.fund,r.lgd,r.decl]=[[10,6,125,40],[14,5,100,30],[16,4,80,20]][j]}

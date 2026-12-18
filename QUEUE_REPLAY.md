@@ -23,4 +23,6 @@ At **132** staff the combined stress still ends day 30 with **41,780** cases wai
 
 In the Operations page, the minimum uses the selected stress, rollout percentage, time horizon and opening queue. The figures above hold those other controls at the documented defaults.
 
+The Operations CSV filename identifies the simulated policy, stress, rollout, horizon and queue settings. This distinguishes downloads from separate runs without changing ledger columns or the separately published frozen queue CSV. Use the page's **Copy link** to share the exact controls alongside that download.
+
 These are sensitivity checks under simulated inflow, capacity and service time. They neither forecast a bank queue nor provide a staffing budget or authorize a cutoff or rollout. See the [study protocol and decision boundary](GUIDE.md).
