@@ -56,6 +56,17 @@ for(let [br,id,input,exp,act] of tests){
 }
 console.log('route comparisons',routes)
 await go('?lang=en#operations')
+const minStaff=()=>p.locator('#min-daily-staff').innerText()
+assert.equal(await minStaff(),'132')
+await sel('shock',5)
+assert.equal(await minStaff(),'338')
+await sel('shock',6)
+assert.equal(await minStaff(),'Not achievable')
+assert((await get()).includes('No reviews on day 7'))
+await sel('shock',0)
+await set('opening',10000)
+assert.equal(await minStaff(),'393')
+await set('opening',0)
 const records=fs.readFileSync('public/queue.csv','utf8').trim().split(/\r?\n/).slice(1)
 for(let i=0;i<=6;i++){
  await sel('shock',i)
@@ -64,7 +75,22 @@ for(let i=0;i<=6;i++){
 }
 await sel('days',90);await set('staff',132)
 assert((await get()).includes('D90'))
-let dl=p.waitForEvent('download');await p.click('#csv');let file=await dl;assert.equal(fs.readFileSync(await file.path(),'utf8').split('\n').length,91)
+const queueCsv=async()=>{
+ const pending=p.waitForEvent('download')
+ await p.click('#csv')
+ const event=await pending
+ return [event.suggestedFilename(),fs.readFileSync(await event.path(),'utf8')]
+}
+const [holidayName,holidayCsv]=await queueCsv()
+assert.match(holidayName,/^queue-p[0-9]+-holiday-d7-100pct-90d-staff132-vol10000-h8-util80-min10-open0-sla1[.]csv$/)
+assert.equal(holidayCsv.split('\n').length,91)
+await sel('shock',5)
+const combined=await queueCsv()
+assert.notEqual(combined[0],holidayName)
+assert.notEqual(combined[1],holidayCsv)
+await p.reload()
+assert.deepEqual(await queueCsv(),combined)
+await sel('shock',6)
 await p.click('#lang');await p.reload();assert.equal(await p.inputValue('#staff'),'132')
 await p.goBack();assert.equal(await p.locator('html').getAttribute('lang'),'en')
 await p.goForward();assert.equal(await p.locator('html').getAttribute('lang'),'vi')
